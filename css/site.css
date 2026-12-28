@@ -118,7 +118,7 @@ main:focus { outline:none; }
 @media (hover:none) { .stage.is-live .h-touch { display:inline; } .stage.is-live .h-mouse { display:none; } }
 @keyframes appear { from { opacity:0; } }
 /* Controls sit centred under the model they belong to, clear of the links in the text column. */
-.viewer-bar { display:flex; flex-direction:column; align-items:center; gap:10px; margin-top:10px; text-align:center; }
+.viewer-bar { display:grid; grid-template-columns:minmax(0,1fr); justify-items:center; gap:10px; margin-top:10px; text-align:center; }
 .views { display:flex; border:1px solid var(--line); border-radius:3px; overflow:hidden; }
 .views button { position:relative; min-height:44px; padding:0 18px; border:0; background:none; font-size:15px; font-weight:500; color:var(--dim); cursor:pointer; white-space:nowrap; transition:color .2s, background-color .2s; }
 .views button + button { border-inline-start:1px solid var(--line); }
@@ -129,8 +129,9 @@ main:focus { outline:none; }
 .views button:focus-visible { outline-offset:-4px; }
 @media (hover:hover) { .views button:hover { color:var(--ink); } }
 .viewer-bar .cap { margin:0; color:var(--dim); max-width:none; }
-.stage ~ .viewer-bar .cap-photo, .stage[data-view="photo"] ~ .viewer-bar .cap-3d { display:none; }
-.stage[data-view="photo"] ~ .viewer-bar .cap-photo { display:block; }
+/* All three captions share one cell, so the tallest reserves the space and switching views never moves the page. */
+.viewer-bar .cap { grid-area:2 / 1; visibility:hidden; text-wrap:balance; }
+.stage[data-view="assembled"] ~ .viewer-bar .cap-3d, .stage[data-view="exploded"] ~ .viewer-bar .cap-exp, .stage[data-view="photo"] ~ .viewer-bar .cap-photo { visibility:visible; }
 
 /* Sections */
 .sec { padding-block:clamp(64px,8.5vw,128px); }
@@ -258,7 +259,10 @@ figcaption { margin-top:10px; color:var(--dim); font-size:15px; line-height:1.5;
 .annot { position:relative; }
 .pin, .key li::before { display:grid; place-items:center; width:28px; height:28px; border-radius:50%; background:#151719; color:#fff; font:500 14px/1 var(--mono); }
 .pin { position:absolute; transform:translate(-50%,-50%); box-shadow:0 0 0 2px #fff; pointer-events:none; }
-.build { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:28px clamp(24px,3.4vw,56px); align-items:end; }
+.build { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:28px clamp(24px,3.4vw,56px); align-items:start; }
+.build > div > figure { margin-top:28px; }
+.build > div img { aspect-ratio:5 / 4; object-fit:cover; object-position:50% 22%; }
+#prototype > p { margin-bottom:28px; }
 .key { counter-reset:k; }
 .key li { counter-increment:k; display:grid; grid-template-columns:28px minmax(0,1fr); gap:14px; padding-block:9px; border-top:1px solid var(--line); line-height:1.4; }
 .key li::before { content:counter(k); }
@@ -434,8 +438,7 @@ pre .c { color:#9A9EA3; }
   .scale { font-size:13px; }
   .scale span[class^="t-"] { max-width:30%; }
   .t-target { left:4%; }
-  html:not([dir="rtl"]) .viewer-bar .cap { min-height:3em; }
-  .views { align-self:stretch; }
+  .views { justify-self:stretch; }
   .views button { flex:1 1 auto; padding-inline:8px; }
   .hint { font-size:14px; }
 }
