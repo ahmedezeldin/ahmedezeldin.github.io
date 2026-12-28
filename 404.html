@@ -3,47 +3,33 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Page not found — Ahmed Ezeldin</title>
+<title>Page not found, Ahmed Ezeldin</title>
 <meta name="robots" content="noindex" />
-<meta name="theme-color" content="#132A46" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="icon" href="/favicon.png" sizes="32x32" type="image/png" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-  *{ box-sizing:border-box; }
-  body{
-    margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
-    font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    background:#FFFFFF; color:#2A2F36; line-height:1.55; padding:24px;
-  }
-  .box{ max-width:420px; text-align:center; }
-  .code{ font-size:64px; font-weight:700; color:#132A46; letter-spacing:-0.02em; }
-  h1{ font-size:20px; margin:8px 0 6px; color:#181C22; }
-  p{ color:#5B6472; margin:0 0 22px; }
-  a.btn{
-    display:inline-block; font-size:14px; font-weight:600; text-decoration:none;
-    background:#132A46; color:#fff; padding:10px 18px; border-radius:5px;
-  }
-  a.btn:hover{ background:#1D3A5F; }
-  @media (prefers-color-scheme:dark){
-    body{ background:#0E141B; color:#D3D9E1; }
-    .code{ color:#B7D2F2; }
-    h1{ color:#EEF2F7; }
-    p{ color:#9AA6B5; }
-    a.btn{ background:#2F5F94; }
-    a.btn:hover{ background:#3A70AA; }
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css?v=1">
 </head>
 <body>
-  <div class="box">
-    <div class="code">404</div>
-    <h1>Page not found</h1>
-    <p>The page you’re looking for doesn’t exist or has moved.</p>
-    <a class="btn" href="/">Back to home</a>
-  </div>
+<main class="wrap sec">
+  <a href="/" class="brand" aria-label="Ahmed Ezeldin, home"><span>Ahmed Ezeldin</span></a>
+  <h1 class="sec-title" style="margin-top:48px">This page doesn’t exist.</h1>
+  <p style="margin:16px 0 28px">It may have moved. <span lang="ar" dir="rtl">هذه الصفحة غير موجودة.</span></p>
+  <a class="btn btn-solid" href="/">Go to the homepage</a>
+</main>
+<!-- Cloudflare Web Analytics -->
+<script type="module">
+if (['ahmedezeldin.com', 'www.ahmedezeldin.com'].includes(location.hostname)) {
+  const beacon = document.createElement('script');
+  beacon.type = 'module';
+  beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  beacon.dataset.cfBeacon = '{"token":"a64079b9f8e04314a41dfc223f9b2ab8"}';
+  document.body.appendChild(beacon);
+}
+</script>
+<!-- End Cloudflare Web Analytics -->
 </body>
 </html>

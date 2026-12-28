@@ -1,35 +1,33 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-title-ar="أحمد عزالدين، طالب هندسة كهربائية، جامعة ألبرتا">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Ahmed Ezeldin — Electrical Engineering Student, University of Alberta</title>
-<meta name="description" content="Ahmed Ezeldin — Electrical Engineering student at the University of Alberta. Available for a Summer 2027 internship/student position in Calgary, AB." />
+<title>Ahmed Ezeldin, Electrical Engineering Student, University of Alberta</title>
+<meta name="description" content="Electrical engineering student at the University of Alberta building embedded hardware prototypes. Available for a Summer 2027 internship in Calgary." />
 <meta name="author" content="Ahmed Ezeldin" />
-<meta name="theme-color" content="#132A46" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#0E141B" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#F7F7F5" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#1D2023" media="(prefers-color-scheme: dark)" />
 <meta name="color-scheme" content="light dark" />
 <link rel="canonical" href="https://ahmedezeldin.com/" />
-
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="icon" href="/favicon.png" sizes="32x32" type="image/png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-
 <meta property="og:type" content="website" />
+<meta property="og:site_name" content="Ahmed Ezeldin" />
 <meta property="og:url" content="https://ahmedezeldin.com/" />
-<meta property="og:title" content="Ahmed Ezeldin — Electrical Engineering Student, University of Alberta" />
-<meta property="og:description" content="Electrical Engineering student at the University of Alberta. Available for a Summer 2027 internship/student position in Calgary, AB." />
+<meta property="og:title" content="Ahmed Ezeldin, Electrical Engineering Student, University of Alberta" />
+<meta property="og:description" content="Electrical engineering student at the University of Alberta building embedded hardware prototypes. Available for a Summer 2027 internship in Calgary." />
 <meta property="og:image" content="https://ahmedezeldin.com/og-image.png" />
+<meta property="og:image:alt" content="Ahmed Ezeldin, electrical engineering student, beside a render of his Medicine Cooler design" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Ahmed Ezeldin — Electrical Engineering Student, University of Alberta" />
-<meta name="twitter:description" content="Electrical Engineering student at the University of Alberta. Available for a Summer 2027 internship/student position in Calgary, AB." />
-<meta name="twitter:image" content="https://ahmedezeldin.com/og-image.png" />
-
+<script>try { if (localStorage.getItem('portfolio-language') === 'ar') { document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl'; } } catch {} document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css?v=8">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -38,7 +36,7 @@
   "jobTitle": "Electrical Engineering Student",
   "affiliation": { "@type": "CollegeOrUniversity", "name": "University of Alberta" },
   "image": "https://ahmedezeldin.com/og-image.png",
-  "knowsAbout": ["Electrical engineering", "Embedded systems", "ESP32", "Arduino", "C++", "CAD", "3D printing", "PCB design", "Circuit simulation", "Power systems"],
+  "knowsAbout": ["Electrical engineering", "Power systems", "Embedded systems", "ESP32", "Arduino", "C++", "Autodesk Fusion", "3D printing"],
   "alumniOf": [
     { "@type": "CollegeOrUniversity", "name": "University of Alberta" },
     { "@type": "CollegeOrUniversity", "name": "University of Lethbridge" }
@@ -54,759 +52,212 @@
   ]
 }
 </script>
-<style>
-  :root {
-    --navy:#132A46; --navy-2:#1D3A5F; --steel:#2E5C8A;
-    --ink:#181C22; --text:#2A2F36; --text-dim:#5B6472;
-    --line:#E1E4E9; --bg:#FFFFFF; --bg-alt:#F6F8FA;
-    --available:#1C7C4E; --available-bg:#E9F7EF; --maxw:1080px;
-    --brand:#132A46; --btn-bg:#132A46; --btn-bg-hover:#1D3A5F;
-    --surface:#FFFFFF; --header-bg:rgba(255,255,255,0.92);
-    --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; --grid-line:rgba(19,42,70,0.07);
-    --chip-bg:#EEF3F8; --chip-text:#1D3A5F; --shadow:0 8px 28px rgba(19,42,70,0.05);
-  }
-  /* Dark theme follows the visitor's system setting. */
-  @media (prefers-color-scheme:dark) {
-    :root {
-      --steel:#82B4EA; --ink:#EEF2F7; --text:#D3D9E1; --text-dim:#9AA6B5;
-      --line:#283342; --bg:#0E141B; --bg-alt:#121A23;
-      --available:#6BD6A0; --available-bg:#13301F;
-      --brand:#B7D2F2; --btn-bg:#2F5F94; --btn-bg-hover:#3A70AA;
-      --surface:#16202B; --header-bg:rgba(14,20,27,0.88);
-      --grid-line:rgba(130,180,234,0.09);
-      --chip-bg:#1C2A3A; --chip-text:#C7DBF3; --shadow:none;
-    }
-  }
-  * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; scroll-padding-top:100px; }
-  body {
-    margin:0; font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    color:var(--text); background:var(--bg); line-height:1.65;
-    -webkit-font-smoothing:antialiased;
-  }
-  [dir="rtl"] body { font-family:'IBM Plex Sans Arabic', 'Inter', 'Segoe UI', Tahoma, sans-serif; }
-  h1,h2,h3 { color:var(--ink); margin:0; letter-spacing:-0.025em; line-height:1.25; }
-  a { color:inherit; text-underline-offset:4px; }
-  p { margin:0 0 16px; color:var(--text-dim); max-width:68ch; }
-  ul { margin:12px 0 0; padding-inline-start:20px; color:var(--text-dim); }
-  li { margin-bottom:10px; }
-  :focus-visible { outline:3px solid var(--steel); outline-offset:4px; }
-  .wrap { max-width:var(--maxw); margin:0 auto; padding:0 32px; }
-  .skip-link {
-    position:fixed; top:8px; inset-inline-start:8px; z-index:100;
-    padding:10px 16px; background:var(--btn-bg); color:#fff;
-    transform:translateY(-150%); border-radius:6px;
-  }
-  .skip-link:focus { transform:translateY(0); }
-
-  /* Navigation stays usable without squeezing the name or actions on phones. */
-  header.top {
-    position:sticky; top:0; z-index:50; background:var(--header-bg);
-    border-bottom:1px solid var(--line); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
-  }
-  .top-inner {
-    max-width:var(--maxw); margin:0 auto; padding:16px 32px;
-    display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;
-  }
-  .name-mark { font-weight:700; font-size:17px; text-decoration:none; color:var(--brand); }
-  .sec-nav { display:flex; gap:4px; margin-inline-end:auto; }
-  .sec-nav a {
-    font-size:14px; font-weight:500; color:var(--text-dim); text-decoration:none;
-    padding:8px 10px; border-radius:6px; transition:color .15s, background-color .15s;
-  }
-  .sec-nav a:hover { color:var(--ink); background:var(--bg-alt); }
-  .sec-nav a[aria-current="true"] { color:var(--steel); background:var(--chip-bg); }
-  .top-actions { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
-  .btn {
-    font-size:14px; font-weight:600; padding:11px 18px; border-radius:7px;
-    text-decoration:none; display:inline-flex; justify-content:center; align-items:center;
-    gap:6px; border:1px solid transparent; min-height:44px; text-align:center;
-    transition:background-color .15s, border-color .15s, color .15s;
-  }
-  .btn-primary { background:var(--btn-bg); color:#fff; }
-  .btn-primary:hover { background:var(--btn-bg-hover); }
-  .btn-outline { border-color:var(--line); color:var(--ink); background:var(--surface); }
-  .btn-outline:hover { border-color:var(--steel); color:var(--steel); }
-  /* Icons are CSS masks so the language toggle can replace button text safely. */
-  .icon-download::before, .icon-view::before {
-    content:""; width:16px; height:16px; flex:0 0 16px; background:currentColor;
-    -webkit-mask:var(--icon) center / contain no-repeat; mask:var(--icon) center / contain no-repeat;
-  }
-  .icon-download { --icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12M7 10l5 5 5-5M5 21h14'/%3E%3C/svg%3E"); }
-  .icon-view { --icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E"); }
-  #lang-toggle {
-    font-family:inherit; font-size:14px; font-weight:600;
-    background:var(--surface); border:1px solid var(--line); color:var(--text-dim);
-    padding:10px 12px; min-height:44px; border-radius:7px; cursor:pointer; direction:ltr;
-  }
-  #lang-toggle:hover { border-color:var(--steel); color:var(--steel); }
-
-  /* A concise visual hierarchy, with all of the original introduction retained. */
-  .hero { padding:64px 0 48px; position:relative; isolation:isolate; }
-  /* Faint engineering-paper grid behind the hero, fading out towards the edges. */
-  .hero::before {
-    content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
-    background-image:linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-    background-size:28px 28px; background-position:center top;
-    -webkit-mask-image:radial-gradient(ellipse 80% 90% at 70% 30%, #000 25%, transparent 75%);
-            mask-image:radial-gradient(ellipse 80% 90% at 70% 30%, #000 25%, transparent 75%);
-  }
-  .avail {
-    display:inline-flex; align-items:center; gap:9px; background:var(--available-bg);
-    color:var(--available); font-size:14px; font-weight:600; padding:7px 14px;
-    border-radius:6px; margin-bottom:24px;
-  }
-  .avail::before { content:""; width:7px; height:7px; flex:0 0 7px; border-radius:50%; background:var(--available); }
-  .hero h1 { font-size:clamp(2.25rem,5.5vw,3.75rem); line-height:1.1; margin-bottom:14px; }
-  .hero .title { font-size:clamp(1.05rem,2vw,1.25rem); color:var(--steel); font-weight:600; margin-bottom:20px; }
-  .contact-strip { display:flex; flex-wrap:wrap; gap:8px 20px; font-size:14px; color:var(--text-dim); margin-bottom:24px; }
-  .contact-strip a { color:var(--text-dim); text-decoration:none; overflow-wrap:anywhere; }
-  .contact-strip a:hover { color:var(--steel); text-decoration:underline; }
-  a[href^="mailto:"], a[href^="tel:"] { unicode-bidi:isolate; }
-  .hero .summary { font-size:16px; max-width:85ch; color:var(--text); }
-  .hero-ctas { display:flex; gap:12px; flex-wrap:wrap; margin-top:24px; }
-
-  section { padding:48px 0; border-bottom:1px solid var(--line); }
-  section:last-of-type { border-bottom:none; }
-  h2.h { font-size:28px; font-weight:800; color:var(--brand); margin-bottom:24px; }
-  h2.h::after { content:""; display:block; width:28px; height:3px; border-radius:2px; background:var(--steel); margin-top:10px; }
-
-  /* Skills and technologies as scannable tags. */
-  .chips { list-style:none; display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0; }
-  .chips li {
-    margin:0; font-size:14px; font-weight:500; line-height:1.4; color:var(--chip-text);
-    background:var(--chip-bg); padding:6px 12px; border-radius:999px;
-  }
-  .chips-sm { margin:0 0 18px; }
-  .chips-sm li { font-size:13px; padding:4px 10px; }
-
-  /* Project: overview → 3D walkthrough → contributions + prototype photos, all on one card style. */
-  #project { background:var(--bg-alt); }
-  .proj-head { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:40px; align-items:start; }
-  .proj-intro h3 { font-size:28px; margin-bottom:6px; }
-  .project-sub { font-size:14px; color:var(--text-dim); margin-bottom:16px; }
-  .proj-intro p { font-size:17px; color:var(--text); margin:0; }
-  .proj-card, .proj-meta, .proj-detail {
-    border:1px solid var(--line); border-radius:14px; background:var(--surface); box-shadow:var(--shadow);
-  }
-  .proj-meta { padding:22px; }
-  .proj-label {
-    font-family:var(--mono); font-size:12px; font-weight:500; letter-spacing:.08em; text-transform:uppercase;
-    color:var(--text-dim); margin-bottom:12px;
-  }
-  [dir="rtl"] .proj-label { letter-spacing:normal; font-family:inherit; }
-  .proj-meta .chips { margin-bottom:18px; }
-  .proj-link { font-size:15px; font-weight:600; color:var(--steel); }
-  .proj-detail {
-    display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:40px;
-    margin-top:32px; padding:28px; scroll-margin-top:100px;
-  }
-  .proj-contrib ul { margin:0; }
-  .proj-contrib li { font-size:16px; }
-  .proj-contrib li:last-child { margin-bottom:0; }
-  .project-media { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:0; padding:0; }
-  .project-media a { display:block; border-radius:8px; cursor:zoom-in; }
-  .project-media img {
-    width:100%; height:auto; border:1px solid var(--line); border-radius:8px;
-    display:block; background:var(--bg-alt); transition:transform .2s, box-shadow .2s;
-  }
-  .project-media a:hover img { transform:translateY(-2px); box-shadow:0 10px 24px rgba(0,0,0,0.12); }
-  /* Full-size photo viewer; the links still open the images if scripts are off. */
-  #lightbox {
-    border:none; padding:0; background:transparent; max-width:min(92vw,720px); max-height:92vh;
-  }
-  #lightbox::backdrop { background:rgba(8,12,18,0.85); }
-  #lightbox img { display:block; max-width:100%; max-height:86vh; width:auto; height:auto; border-radius:8px; margin:0 auto; }
-  #lightbox button {
-    display:block; margin:10px auto 0; font:inherit; font-size:14px; font-weight:600; color:#fff;
-    background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.3);
-    border-radius:7px; padding:8px 16px; min-height:40px; cursor:pointer;
-  }
-  .project-media figcaption { grid-column:1 / -1; font-size:13px; color:var(--text-dim); margin-top:4px; }
-
-  /* A consistent side heading makes the supporting information easy to scan. */
-  #skills .wrap, #education .wrap, #experience .wrap {
-    display:grid; grid-template-columns:180px minmax(0,1fr); column-gap:36px;
-  }
-  #skills h2, #education h2, #experience h2 { grid-column:1; grid-row:1; }
-  #skills .skill-cols, #education .entry, #experience .entry { grid-column:2; }
-  .skill-cols { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
-  .skill-cols h3 { font-size:16px; margin-bottom:12px; font-weight:700; }
-  .entry { padding-bottom:24px; margin-bottom:24px; border-bottom:1px solid var(--line); min-width:0; }
-  .entry:last-child { padding-bottom:0; margin-bottom:0; border-bottom:none; }
-  .entry-head { display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px 16px; align-items:baseline; margin-bottom:6px; }
-  .entry-org { font-size:17px; font-weight:700; color:var(--ink); }
-  .entry-date { font-family:var(--mono); font-size:13px; color:var(--text-dim); font-variant-numeric:tabular-nums; }
-  [dir="rtl"] .entry-date { font-family:inherit; font-size:14px; }
-  /* Timeline rail linking education and experience entries. */
-  #education .entry, #experience .entry { position:relative; padding-inline-start:24px; border-bottom:none; margin-bottom:0; padding-bottom:28px; }
-  #education .entry::before, #experience .entry::before {
-    content:""; position:absolute; inset-inline-start:4px; top:14px; bottom:-8px; width:2px; background:var(--line);
-  }
-  #education .entry:last-child::before, #experience .entry:last-child::before { display:none; }
-  #education .entry::after, #experience .entry::after {
-    content:""; position:absolute; inset-inline-start:0; top:6px; width:10px; height:10px; border-radius:50%;
-    background:var(--bg); border:2px solid var(--steel); box-sizing:border-box;
-  }
-  .entry-role { font-size:16px; color:var(--text-dim); margin-bottom:10px; display:block; }
-  .coursework { font-size:14px; color:var(--text-dim); margin-top:12px; }
-  .coursework b { color:var(--text); font-weight:600; }
-
-  /* Keep every availability detail, grouped with the contact section. */
-  #looking { background:var(--bg-alt); padding:32px 0; }
-  #looking h2 { font-size:20px; margin-bottom:18px; }
-  .looking-grid { display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:24px; }
-  .looking-item { border-inline-start:2px solid var(--line); padding-inline-start:16px; }
-  .looking-item .label { font-size:14px; color:var(--text-dim); margin-bottom:4px; }
-  .looking-item .value { font-size:16px; font-weight:600; color:var(--ink); }
-  #contact { padding:40px 0; }
-  .contact-links { display:flex; flex-wrap:wrap; gap:12px; margin-top:20px; }
-  /* Scroll-driven 3D walkthrough: the model sits on the page background and each step's caption
-     appears next to the parts it describes. */
-  :root { --header-h:77px; --caption-bg:rgba(255,255,255,0.88); }
-  @media (prefers-color-scheme:dark) { :root { --caption-bg:rgba(22,32,43,0.88); } }
-  .explorer { position:relative; height:480vh; margin-top:8px; }
-  .explorer-stage { position:sticky; top:var(--header-h); height:calc(100vh - var(--header-h)); height:calc(100svh - var(--header-h)); }
-  .explorer-view { position:relative; height:100%; }
-  /* Canvas, labels and captions span the full window so parts never clip at the content edge. */
-  #project { overflow-x:clip; }
-  .explorer-bleed { position:absolute; top:0; bottom:0; left:calc(50% - 50vw); width:100vw; }
-  .explorer-view canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
-  .explorer-labels { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
-  .x-label {
-    position:absolute; left:0; top:0; display:flex; align-items:center; gap:6px;
-    font-size:12px; font-weight:600; line-height:1.3; color:var(--ink); white-space:nowrap;
-    background:var(--caption-bg); border:1px solid var(--line); padding:4px 9px; border-radius:999px;
-    opacity:0; transition:opacity .25s;
-  }
-  .x-label::before { content:""; width:6px; height:6px; flex:0 0 6px; border-radius:50%; background:var(--steel); }
-  .x-label.is-on { opacity:1; }
-  .explorer-eyebrow {
-    position:absolute; top:16px; inset-inline-start:0; display:flex; gap:12px; font-family:var(--mono); font-size:12px; font-weight:500;
-    letter-spacing:.06em; text-transform:uppercase; color:var(--steel); pointer-events:none;
-  }
-  [dir="rtl"] .explorer-eyebrow { letter-spacing:normal; font-family:inherit; }
-  .explorer-count { color:var(--text-dim); font-variant-numeric:tabular-nums; }
-  .explorer-steps { list-style:none; margin:0; padding:0; counter-reset:xstep; }
-  .explorer-steps li {
-    counter-increment:xstep; position:absolute; left:0; top:0; width:min(330px, 42%); margin:0;
-    padding:16px 18px 16px; border:1px solid var(--line); border-inline-start:3px solid var(--steel);
-    border-radius:12px; background:var(--caption-bg); box-shadow:0 10px 30px rgba(10,20,35,0.10);
-    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
-    opacity:0; scale:.96; transition:opacity .35s, scale .35s; pointer-events:none; will-change:transform;
-  }
-  .explorer-steps li::before {
-    content:"0" counter(xstep); display:block; font-size:12px; font-weight:700; letter-spacing:.08em;
-    color:var(--steel); margin-bottom:4px; font-variant-numeric:tabular-nums;
-  }
-  .explorer-steps li.is-active { opacity:1; scale:1; pointer-events:auto; }
-  .explorer:not(.is-placed) .explorer-steps li { opacity:0; }
-  .explorer-steps h3 { font-size:18px; margin-bottom:6px; }
-  .explorer-steps p { font-size:15px; line-height:1.55; margin:0; }
-  .explorer-hud {
-    display:grid; grid-template-columns:auto auto; gap:3px 14px; margin-top:12px; padding-top:10px;
-    border-top:1px solid var(--line); font-size:13px;
-  }
-  .explorer-hud div { display:contents; }
-  .explorer-hud span { color:var(--text-dim); }
-  .explorer-hud b { color:var(--ink); font-variant-numeric:tabular-nums; text-align:end; }
-  .explorer-hud b.on { color:#2F7FD0; }
-  .explorer-hud b.warn { color:#C46A00; }
-  .explorer-nav {
-    position:absolute; bottom:14px; left:50%; transform:translateX(-50%);
-    display:flex; align-items:center; gap:18px; white-space:nowrap;
-  }
-  .explorer-dots { display:flex; gap:6px; }
-  .explorer-dots button { position:relative; width:34px; height:24px; padding:0; border:none; background:none; cursor:pointer; }
-  .explorer-dots button::after {
-    content:""; position:absolute; inset-inline:0; top:9px; height:6px; border-radius:3px;
-    background:var(--line); transition:background-color .2s;
-  }
-  .explorer-dots button[aria-current="step"]::after { background:var(--steel); }
-  .explorer-skip { font-size:13px; color:var(--text-dim); }
-  .explorer-skip:hover { color:var(--steel); }
-  /* Narrow screens: captions dock along the bottom, under the model. */
-  .explorer.is-docked .explorer-steps li { left:20px; right:20px; top:auto; bottom:52px; width:auto; transform:none !important; }
-  /* Reduced motion: a still render followed by the steps as a list. */
-  .explorer.is-static { height:auto; }
-  .explorer.is-static .explorer-stage { position:relative; top:auto; height:auto; }
-  .explorer.is-static .explorer-view { height:auto; padding-top:44px; }
-  .explorer.is-static .explorer-bleed { position:relative; left:auto; width:auto; }
-  .explorer.is-static .explorer-view canvas { position:relative; height:420px; }
-  .explorer.is-static .explorer-steps li {
-    position:relative; width:auto; opacity:1; scale:1; transform:none !important; margin-top:12px;
-    -webkit-backdrop-filter:none; backdrop-filter:none;
-  }
-  .explorer.is-static .explorer-nav, .explorer.is-static .explorer-count, .explorer.is-static .explorer-labels { display:none; }
-  footer { padding:24px; border-top:1px solid var(--line); text-align:center; color:var(--text-dim); font-size:13px; }
-  footer a { color:var(--text-dim); }
-  footer a:hover { color:var(--steel); }
-  [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3 { letter-spacing:normal; }
-
-  @media (max-width:960px) {
-    .sec-nav { display:none; }
-  }
-  @media (max-width:850px) {
-    .explorer { height:440vh; }
-    .explorer-steps h3 { font-size:17px; }
-    .explorer-steps p { font-size:14px; }
-    .explorer.is-static .explorer-view canvas { height:320px; }
-    .proj-head, .proj-detail { grid-template-columns:minmax(0,1fr); gap:24px; }
-    .project-media { max-width:480px; }
-    #skills .wrap, #education .wrap, #experience .wrap { grid-template-columns:140px minmax(0,1fr); gap:0 24px; }
-    .skill-cols { grid-template-columns:1fr; gap:24px; }
-  }
-  @media (max-width:600px) {
-    html { scroll-padding-top:20px; }
-    :root { --header-h:0px; }
-    header.top { position:static; }
-    .wrap { padding:0 20px; }
-    .top-inner { padding:16px 20px; gap:12px; }
-    .top-inner { flex-wrap:nowrap; }
-    .top-actions .btn-primary { display:none; }
-    .hero { padding:36px 0; }
-    .avail { font-size:13px; }
-    .contact-strip { gap:8px 16px; }
-    .hero-ctas .btn { flex:1 1 auto; }
-    section { padding:36px 0; }
-    h2.h { font-size:24px; margin-bottom:20px; }
-    .proj-intro h3 { font-size:24px; }
-    .proj-meta, .proj-detail { padding:20px; }
-    .project-media { gap:8px; }
-    #skills .wrap, #education .wrap, #experience .wrap { display:block; }
-    .looking-grid { grid-template-columns:1fr; gap:16px; }
-    .contact-links .btn { flex:1 1 auto; }
-  }
-  @media (prefers-reduced-motion:reduce) {
-    html { scroll-behavior:auto; }
-    *, *::before, *::after { transition:none !important; }
-  }
-  @media print {
-    html { scroll-behavior:auto; }
-    header.top, .skip-link, .avail, .hero-ctas, .contact-links, #lightbox, .to-top, .explorer { display:none !important; }
-    .chips li { background:none; border:1px solid #ccc; color:#000; }
-    .wrap { max-width:none; padding:0; }
-    section, .hero, #contact, #looking { padding:18px 0; }
-    .hero h1 { font-size:30px; }
-    .proj-head, .proj-detail { display:block; box-shadow:none; }
-    .proj-meta, .proj-detail { padding:16px; margin-top:12px; }
-    .project-media { max-width:260px; margin-top:12px; }
-    h2,h3 { break-after:avoid; }
-    .entry, .project-media { break-inside:avoid; }
-  }
-</style>
 </head>
 <body>
-<a class="skip-link" href="#top" data-en="Skip to content" data-ar="انتقل إلى المحتوى">Skip to content</a>
-
+<a class="skip" href="#top" data-en="Skip to content" data-ar="انتقل إلى المحتوى">Skip to content</a>
 <header class="top">
-  <div class="top-inner">
-    <a href="#top" class="name-mark" data-en="Ahmed Ezeldin" data-ar="أحمد عزالدين">Ahmed Ezeldin</a>
-    <nav class="sec-nav" aria-label="Sections" data-label-en="Sections" data-label-ar="الأقسام">
-      <a href="#project" data-en="Project" data-ar="المشروع">Project</a>
-      <a href="#skills" data-en="Skills" data-ar="المهارات">Skills</a>
-      <a href="#education" data-en="Education" data-ar="التعليم">Education</a>
+  <div class="wrap top-in">
+    <a href="#top" class="brand" aria-label="Ahmed Ezeldin, home" data-label-en="Ahmed Ezeldin, home" data-label-ar="أحمد عزالدين، الرئيسية"><span class="brand-name" data-en="Ahmed Ezeldin" data-ar="أحمد عزالدين">Ahmed Ezeldin</span></a>
+    <nav class="nav" id="site-nav" data-spy aria-label="Main" data-label-en="Main" data-label-ar="الرئيسية">
+      <a href="#work" data-en="Work" data-ar="الأعمال">Work</a>
+      <a href="#about" data-en="About" data-ar="نبذة عني">About</a>
       <a href="#experience" data-en="Experience" data-ar="الخبرة">Experience</a>
       <a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a>
     </nav>
-    <div class="top-actions">
-      <button id="lang-toggle" type="button" aria-label="Switch to Arabic" aria-pressed="false">EN / AR</button>
-      <a class="btn btn-primary icon-download" href="/Ahmed_Ezeldin_Resume.pdf" download="Ahmed_Ezeldin_Resume.pdf" aria-label="Download Resume (PDF)" data-label-en="Download Resume (PDF)" data-label-ar="تحميل السيرة الذاتية (PDF)" data-en="Resume" data-ar="السيرة الذاتية">Resume</a>
-    </div>
+    <button id="lang-toggle" type="button" lang="ar">العربية</button>
+    <a class="top-cv" href="/Ahmed_Ezeldin_Resume.pdf" target="_blank" rel="noopener"><span data-en="Résumé" data-ar="السيرة الذاتية">Résumé</span> <span class="arrow" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 10 10 2M3.5 2H10v6.5"/></svg></span></a>
+    <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-en="Menu" data-ar="القائمة">Menu</button>
   </div>
 </header>
-
 <main id="top" tabindex="-1">
   <section class="hero">
-    <div class="wrap">
-      <div class="avail" data-en="Available for a Summer 2027 Internship (4 months)" data-ar="متاح لتدريب صيفي 2027 (4 أشهر)">Available for a Summer 2027 Internship (4 months)</div>
-
-      <h1 data-en="Ahmed Ezeldin" data-ar="أحمد عزالدين">Ahmed Ezeldin</h1>
-      <div class="title" data-en="Electrical Engineering Student — University of Alberta" data-ar="طالب هندسة كهربائية — جامعة ألبرتا">Electrical Engineering Student — University of Alberta</div>
-
-      <div class="contact-strip">
-        <span data-en="Calgary, AB" data-ar="كالغاري، ألبرتا">Calgary, AB</span>
-        <a dir="ltr" href="mailto:ahmedasaad19730@gmail.com">ahmedasaad19730@gmail.com</a>
-        <a dir="ltr" href="tel:+18254494924">(825) 449-4924</a>
-        <a href="https://www.linkedin.com/in/ahmed-ezeldin-1aa757217/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/ahmedezeldin" target="_blank" rel="noopener">GitHub</a>
+    <div class="wrap hero-in">
+      <div class="hero-who">
+        <h1><span data-en="Ahmed" data-ar="أحمد">Ahmed</span> <span data-en="Ezeldin." data-ar="عزالدين">Ezeldin.</span></h1>
+        <p class="hero-id"><span data-en="Electrical Engineering Student" data-ar="طالب هندسة كهربائية">Electrical Engineering Student</span> <span data-en="University of Alberta" data-ar="جامعة ألبرتا">University of Alberta</span></p>
       </div>
-
-      <p class="summary" data-en="Electrical Engineering student (Traditional Program) building a foundation in power systems, sustainable technology, and infrastructure through coursework, a team embedded-systems design project, and steady work experience in fast-paced, public-facing roles. Looking for a 4-month summer internship in Calgary for Summer 2027."
-         data-ar="طالب هندسة كهربائية (البرنامج التقليدي) يبني أساساً في أنظمة الطاقة والتقنيات المستدامة والبنية التحتية من خلال المقررات الدراسية ومشروع تصميم أنظمة مدمجة جماعي وخبرة عملية ثابتة في أدوار سريعة الوتيرة ومواجهة للجمهور. يبحث عن تدريب صيفي لمدة 4 أشهر في كالغاري لصيف 2027.">
-        Electrical Engineering student (Traditional Program) building a foundation in power systems, sustainable technology, and infrastructure through coursework, a team embedded-systems design project, and steady work experience in fast-paced, public-facing roles. Looking for a 4-month summer internship in Calgary for Summer 2027.
-      </p>
-
-      <div class="hero-ctas">
-        <a class="btn btn-primary icon-download" href="/Ahmed_Ezeldin_Resume.pdf" download="Ahmed_Ezeldin_Resume.pdf" data-en="Download Resume (PDF)" data-ar="تحميل السيرة الذاتية (PDF)">Download Resume (PDF)</a>
-        <a class="btn btn-outline icon-view" href="/Ahmed_Ezeldin_Resume.pdf" target="_blank" rel="noopener" data-en="View Resume" data-ar="عرض السيرة الذاتية">View Resume</a>
+      <div class="viewer">
+        <div class="stage" id="hero-stage" data-view="assembled">
+          <img class="s-assembled" src="/media/cooler-assembled.webp" srcset="/media/cooler-assembled-720.webp 720w, /media/cooler-assembled-1080.webp 1080w, /media/cooler-assembled.webp 1400w" sizes="(max-width:900px) 94vw, 47vw" width="1400" height="1120" fetchpriority="high" alt="Render of the Medicine Cooler: an orange and teal printed box with a graphite lid, a fan on one side and a grey control unit with a small display on the other." data-alt-en="Render of the Medicine Cooler: an orange and teal printed box with a graphite lid, a fan on one side and a grey control unit with a small display on the other." data-alt-ar="رسم لمبرّد الأدوية: صندوق مطبوع بالبرتقالي والأزرق المخضر بغطاء داكن، ومروحة على أحد جانبيه، ووحدة تحكم رمادية بشاشة صغيرة على الجانب الآخر." />
+          <img class="s-exploded" data-src="/media/cooler-exploded-view.webp" width="1400" height="1120" decoding="async" aria-hidden="true" alt="Exploded render of the Medicine Cooler: lid, liner and insulation lifted out of the shell, with the electronics and cooling parts pulled away on either side." data-alt-en="Exploded render of the Medicine Cooler: lid, liner and insulation lifted out of the shell, with the electronics and cooling parts pulled away on either side." data-alt-ar="رسم مفكك لمبرّد الأدوية: الغطاء والبطانة والعزل مرفوعة من الغلاف، وقطع الإلكترونيات والتبريد مبعدة على الجانبين." />
+          <img class="s-photo" data-src="/media/medicine-cooler-build.jpg" width="615" height="640" decoding="async" aria-hidden="true" alt="The prototype on a table: an open orange and teal printed enclosure with a heat sink and fan on one wall, and a black electronics box holding a relay module and wiring." data-alt-en="The prototype on a table: an open orange and teal printed enclosure with a heat sink and fan on one wall, and a black electronics box holding a relay module and wiring." data-alt-ar="النموذج الأولي على طاولة: هيكل مطبوع مفتوح بالبرتقالي والأزرق المخضر مع مشتت حرارة ومروحة على أحد جدرانه، وصندوق إلكترونيات أسود يضم وحدة مرحّل وأسلاكاً." />
+          <canvas aria-hidden="true"></canvas>
+          <p class="hint" id="hero-hint" aria-hidden="true" hidden><svg viewBox="0 0 26 16"><path d="M7 3.2C3.6 4.1 1.5 5.7 1.5 7.4c0 2.9 5.1 5.1 11.5 5.1s11.5-2.2 11.5-5.1c0-1.7-2.1-3.3-5.5-4.2M22.6 1.6 18.6 3l1.7 4"/></svg><span class="h-mouse" data-en="Drag to rotate" data-ar="اسحب للتدوير">Drag to rotate</span><span class="h-touch" data-en="Swipe to rotate" data-ar="مرّر للتدوير">Swipe to rotate</span><span class="h-load" data-en="Tap for 3D" data-ar="اضغط للعرض ثلاثي الأبعاد">Tap for 3D</span></p>
+        </div>
+        <div class="viewer-bar">
+          <div class="views" id="hero-views" role="group" aria-label="Model view" data-label-en="Model view" data-label-ar="عرض النموذج" hidden>
+            <button type="button" data-view="assembled" aria-pressed="true" data-en="Assembled" data-ar="مجمّع">Assembled</button>
+            <button type="button" data-view="exploded" aria-pressed="false" data-en="Exploded" data-ar="مفكك">Exploded</button>
+            <button type="button" data-view="photo" aria-pressed="false" data-en="Real prototype" data-ar="النموذج الفعلي">Real prototype</button>
+          </div>
+          <p class="cap note cap-3d" data-en="Medicine Cooler. 3D visualization of the intended design." data-ar="مبرّد الأدوية. تصوّر ثلاثي الأبعاد للتصميم المقصود.">Medicine Cooler. 3D visualization of the intended design.</p>
+          <p class="cap note cap-photo" data-en="Medicine Cooler. The prototype as built, Winter 2026." data-ar="مبرّد الأدوية. النموذج الأولي كما بُني، شتاء 2026.">Medicine Cooler. The prototype as built, Winter 2026.</p>
+        </div>
+      </div>
+      <div class="hero-more">
+        <p class="hero-line" data-en="I design enclosures, write embedded firmware and bring the two together in working prototypes. I’m particularly interested in power systems and sustainable infrastructure." data-ar="أصمّم الهياكل وأكتب البرامج الثابتة للأنظمة المدمجة، وأجمع بينهما في نماذج أولية عاملة. وتهمّني خصوصاً أنظمة الطاقة والبنية التحتية المستدامة.">I design enclosures, write embedded firmware and bring the two together in working prototypes. I’m particularly interested in power systems and sustainable infrastructure.</p>
+        <div class="hero-cta">
+          <a class="btn btn-solid" href="#work" data-en="View my work" data-ar="شاهد أعمالي">View my work</a>
+          <a class="btn" href="/Ahmed_Ezeldin_Resume.pdf" download="Ahmed_Ezeldin_Resume.pdf"><span data-en="Download résumé" data-ar="تحميل السيرة الذاتية">Download résumé</span> <span class="arrow down" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v9.5M2 6.8l4 4 4-4"/></svg></span></a>
+        </div>
+        <div class="hero-foot">
+          <p><b data-en="Available for Summer 2027 internships" data-ar="متاح لتدريب صيف 2027">Available for Summer 2027 internships</b> <span data-en="Calgary, AB, 4 months" data-ar="كالغاري، ألبرتا، 4 أشهر">Calgary, AB, 4 months</span></p>
+          <div class="hero-links"><a class="link" href="https://www.linkedin.com/in/ahmed-ezeldin-1aa757217/" target="_blank" rel="noopener"><span>LinkedIn</span></a>
+          <a class="link" href="https://github.com/ahmedezeldin" target="_blank" rel="noopener"><span>GitHub</span></a></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="project">
+  <section id="work" class="sec slab" aria-labelledby="work-h">
     <div class="wrap">
-      <h2 class="h" data-en="Project" data-ar="المشروع">Project</h2>
-      <article class="proj">
-        <div class="proj-head">
-          <div class="proj-intro">
-            <h3 data-en="Medicine Cooler" data-ar="مبرّد الأدوية">Medicine Cooler</h3>
-            <div class="project-sub" data-en="Team engineering design project &middot; University of Lethbridge (ENGG 1600)" data-ar="مشروع تصميم هندسي جماعي · جامعة ليثبريدج (ENGG 1600)">Team engineering design project · University of Lethbridge (ENGG 1600)</div>
-            <p data-en="A four-person first-year design project: a smart cooler to keep temperature-sensitive medication such as insulin within a 2–8°C target range. I wrote the ESP32 firmware and designed the enclosure."
-           data-ar="مشروع تصميم من إعداد أربعة طلاب في السنة الأولى: حافظة ذكية لإبقاء الأدوية الحساسة للحرارة مثل الإنسولين ضمن نطاق مستهدف بين 2 و8 درجات مئوية. كتبتُ البرنامج الثابت للـ ESP32 وصمّمتُ الهيكل.">
-          A four-person first-year design project: a smart cooler to keep temperature-sensitive medication such as insulin within a 2–8°C target range. I wrote the ESP32 firmware and designed the enclosure.
-        </p>
-          </div>
-          <div class="proj-meta">
-            <div class="proj-label" data-en="Built with" data-ar="التقنيات المستخدمة">Built with</div>
-            <ul class="chips chips-sm" aria-label="Technologies used">
-          <li>ESP32</li>
-          <li>Arduino/C++</li>
-          <li>DS18B20</li>
-          <li>128×64 OLED</li>
-          <li data-en="Relay control" data-ar="التحكم بالمرحّل">Relay control</li>
-          <li data-en="Peltier cooling" data-ar="تبريد بلتييه">Peltier cooling</li>
-          <li data-en="3D-printed enclosure" data-ar="هيكل مطبوع ثلاثي الأبعاد">3D-printed enclosure</li>
-        </ul>
-            <a class="proj-link" href="https://github.com/ahmedezeldin/medicine-cooler" target="_blank" rel="noopener" data-en="View the firmware on GitHub →" data-ar="عرض البرنامج الثابت على GitHub ←">View the firmware on GitHub →</a>
-          </div>
-        </div>
-
-      <div class="explorer" id="explorer" hidden>
-        <div class="explorer-stage">
-          <div class="explorer-view">
-            <div class="explorer-bleed">
-            <canvas aria-hidden="true"></canvas>
-            <div class="explorer-labels" aria-hidden="true"></div>
-            <ol class="explorer-steps">
-          <li data-step="0" class="is-active">
-            <h3 data-en="The finished design" data-ar="التصميم النهائي">The finished design</h3>
-            <p data-en="A 3D render of the completed cooler: both printed halves bonded together, wiring routed out of sight, and the control unit mounted to the side. The photos below show the working prototype."
-               data-ar="نموذج ثلاثي الأبعاد للمبرّد في صورته النهائية: نصفا الهيكل المطبوع ملتصقان، والأسلاك مخفية، ووحدة التحكم مثبتة على الجانب. تُظهر الصور أدناه النموذج الأولي العامل.">A 3D render of the completed cooler: both printed halves bonded together, wiring routed out of sight, and the control unit mounted to the side. The photos below show the working prototype.</p>
-          </li>
-          <li data-step="1">
-            <h3 data-en="Insulated enclosure" data-ar="الهيكل المعزول">Insulated enclosure</h3>
-            <p data-en="Seven 3D-printed parts — insulated outer shell, inner liner, electronics bay and lids — with an insulation layer between the shell and the liner that holds the medication."
-               data-ar="سبع قطع مطبوعة ثلاثية الأبعاد — غلاف خارجي معزول، وبطانة داخلية، وحجيرة إلكترونيات، وأغطية — مع طبقة عزل بين الغلاف والبطانة التي تحفظ الأدوية.">Seven 3D-printed parts — insulated outer shell, inner liner, electronics bay and lids — with an insulation layer between the shell and the liner that holds the medication.</p>
-          </li>
-          <li data-step="2">
-            <h3 data-en="Peltier cooling stage" data-ar="مرحلة تبريد بلتييه">Peltier cooling stage</h3>
-            <p data-en="A thermoelectric (Peltier) module pulls heat out of the liner, and the heat sink and fan release it outside. A relay switches the stage on and off."
-               data-ar="تسحب وحدة بلتييه الكهروحرارية الحرارة من البطانة، ويطردها مشتت الحرارة والمروحة إلى الخارج. ويتحكم مرحّل في تشغيل هذه المرحلة وإيقافها.">A thermoelectric (Peltier) module pulls heat out of the liner, and the heat sink and fan release it outside. A relay switches the stage on and off.</p>
-          </li>
-          <li data-step="3">
-            <h3 data-en="Electronics bay" data-ar="حجيرة الإلكترونيات">Electronics bay</h3>
-            <p data-en="An ESP32 reads the DS18B20 temperature probe, shows live readings on a 128×64 OLED, drives the cooling relay, and sounds the buzzer."
-               data-ar="يقرأ ESP32 مستشعر الحرارة DS18B20، ويعرض القراءات لحظياً على شاشة OLED بدقة 128×64، ويتحكم في مرحّل التبريد، ويشغّل الصفارة.">An ESP32 reads the DS18B20 temperature probe, shows live readings on a 128×64 OLED, drives the cooling relay, and sounds the buzzer.</p>
-          </li>
-          <li data-step="4">
-            <h3 data-en="Control loop" data-ar="حلقة التحكم">Control loop</h3>
-            <p data-en="The firmware compares each reading with the 2–8°C target: the relay runs the cooling stage while it is too warm, and the buzzer alert escalates if it stays out of range. (Values shown are illustrative.)"
-               data-ar="يقارن البرنامج الثابت كل قراءة بالنطاق المستهدف بين 2 و8 درجات مئوية: يشغّل المرحّل مرحلة التبريد ما دامت الحرارة مرتفعة، ويتصاعد التنبيه الصوتي إذا بقيت خارج النطاق. (القيم المعروضة توضيحية.)">The firmware compares each reading with the 2–8°C target: the relay runs the cooling stage while it is too warm, and the buzzer alert escalates if it stays out of range. (Values shown are illustrative.)</p>
-            <div class="explorer-hud" aria-hidden="true"></div>
-          </li>
-            </ol>
-            </div>
-            <div class="explorer-eyebrow"><span data-en="How it works · 3D render" data-ar="كيف يعمل · نموذج ثلاثي الأبعاد">How it works · 3D render</span><span class="explorer-count" dir="ltr">1 / 5</span></div>
-            <div class="explorer-nav">
-              <div class="explorer-dots" role="group" aria-label="Steps">
-                <button type="button" aria-label="Step 1" aria-current="step"></button>
-                <button type="button" aria-label="Step 2"></button>
-                <button type="button" aria-label="Step 3"></button>
-                <button type="button" aria-label="Step 4"></button>
-                <button type="button" aria-label="Step 5"></button>
-              </div>
-              <a class="explorer-skip" href="#proj-detail" data-en="Skip animation ↓" data-ar="تخطي الرسوم المتحركة ↓">Skip animation ↓</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-        <div class="proj-detail" id="proj-detail">
-          <div class="proj-contrib">
-            <div class="proj-label" data-en="My contributions" data-ar="مساهماتي">My contributions</div>
-            <ul>
-          <li><span data-en="Wrote the ESP32 firmware (Arduino/C++): DS18B20 temperature sensing, live readout on a 128×64 OLED, threshold-based relay switching for the cooling stage, and an escalating buzzer alert." data-ar="كتبتُ البرنامج الثابت للـ ESP32 (لغة Arduino/C++): قراءة الحرارة عبر مستشعر DS18B20، وعرضها لحظياً على شاشة OLED بدقة 128×64، وتشغيل مرحّل مرحلة التبريد عند تجاوز عتبة محددة، وتنبيه صوتي متصاعد.">Wrote the ESP32 firmware (Arduino/C++): DS18B20 temperature sensing, live readout on a 128×64 OLED, threshold-based relay switching for the cooling stage, and an escalating buzzer alert.</span></li>
-          <li><span data-en="Designed the full enclosure — seven 3D-printed parts (insulated outer shell, inner liner, electronics bay, and lids) plus the insulation layout." data-ar="صمّمتُ الهيكل بالكامل — سبع قطع مطبوعة ثلاثية الأبعاد (غلاف خارجي معزول، وبطانة داخلية، وحجيرة إلكترونيات، وأغطية) إضافةً إلى تخطيط العزل.">Designed the full enclosure — seven 3D-printed parts (insulated outer shell, inner liner, electronics bay, and lids) plus the insulation layout.</span></li>
-          <li><span data-en="Assembled the Peltier thermoelectric cooling stage and integrated it with the relay control, then bench-tested the full system with an ice-water setup." data-ar="جمّعتُ مرحلة التبريد الكهروحرارية بوحدة بلتييه ودمجتُها مع التحكم بالمرحّل، ثم اختبرتُ النظام كاملاً على الطاولة باستخدام ماء مثلج.">Assembled the Peltier thermoelectric cooling stage and integrated it with the relay control, then bench-tested the full system with an ice-water setup.</span></li>
-        </ul>
-          </div>
-          <div class="proj-proto">
-            <div class="proj-label" data-en="Prototype build" data-ar="النموذج الأولي">Prototype build</div>
-            <figure class="project-media">
-          <a href="/media/medicine-cooler-unit.jpg"><img src="/media/medicine-cooler-unit.jpg" width="615" height="640" loading="lazy" decoding="async"
-               alt="The 3D-printed control unit powered on, its OLED reading “Medicine Cooler — 21.9 C — STATUS: COOLING ON”, with the ESP32 and wiring in the open printed enclosure." data-alt-en="The 3D-printed control unit powered on, its OLED reading “Medicine Cooler — 21.9 C — STATUS: COOLING ON”, with the ESP32 and wiring in the open printed enclosure." data-alt-ar="وحدة التحكم المطبوعة ثلاثية الأبعاد أثناء التشغيل، وتعرض شاشة OLED «Medicine Cooler — 21.9 C — STATUS: COOLING ON»، مع ESP32 والأسلاك داخل الهيكل المطبوع المفتوح." /></a>
-          <a href="/media/medicine-cooler-build.jpg"><img src="/media/medicine-cooler-build.jpg" width="615" height="640" loading="lazy" decoding="async"
-               alt="The assembled insulated enclosure with a Peltier heat-sink and fan mounted on the back panel, wired through a relay module in a separate electronics box." data-alt-en="The assembled insulated enclosure with a Peltier heat-sink and fan mounted on the back panel, wired through a relay module in a separate electronics box." data-alt-ar="الهيكل المعزول بعد تجميعه، مع مشتت حرارة ومروحة بلتييه مثبتين على اللوحة الخلفية، وموصلين عبر وحدة مرحّل داخل صندوق إلكترونيات منفصل." /></a>
-          <figcaption data-en="The control unit running, and the assembled cooler with its Peltier cooling stage and relay-switched electronics."
-                      data-ar="وحدة التحكم أثناء التشغيل، والمبرّد المُجمَّع مع مرحلة تبريد بلتييه وإلكترونيات مُبدَّلة بالمرحّل.">The control unit running, and the assembled cooler with its Peltier cooling stage and relay-switched electronics.</figcaption>
+      <h2 id="work-h" class="vh" data-en="Work" data-ar="الأعمال">Work</h2>
+      <article class="project">
+        <header class="project-head">
+          <h3 data-en="Medicine Cooler" data-ar="مبرّد الأدوية">Medicine Cooler</h3>
+          <p data-en="Embedded systems · Thermal control · Mechanical design" data-ar="أنظمة مدمجة · تحكم حراري · تصميم ميكانيكي">Embedded systems · Thermal control · Mechanical design</p>
+        </header>
+        <figure class="shot-main">
+          <a data-zoom href="/media/medicine-cooler-build.jpg"><img src="/media/medicine-cooler-build.jpg" width="615" height="640" loading="lazy" decoding="async" alt="The prototype on a table: an open orange and teal printed enclosure with a heat sink and fan on one wall, and a black electronics box holding a relay module and wiring." data-alt-en="The prototype on a table: an open orange and teal printed enclosure with a heat sink and fan on one wall, and a black electronics box holding a relay module and wiring." data-alt-ar="النموذج الأولي على طاولة: هيكل مطبوع مفتوح بالبرتقالي والأزرق المخضر مع مشتت حرارة ومروحة على أحد جدرانه، وصندوق إلكترونيات أسود يضم وحدة مرحّل وأسلاكاً." /></a>
+          <figcaption data-en="Enclosure, cooling stage and electronics box" data-ar="الهيكل ومرحلة التبريد وصندوق الإلكترونيات">Enclosure, cooling stage and electronics box</figcaption>
         </figure>
+        <div class="project-text">
+          <p data-en="I wrote the ESP32 firmware, designed the printed enclosure and worked on hardware integration in a team of four." data-ar="كتبتُ البرنامج الثابت لمتحكم ESP32، وصمّمتُ الهيكل المطبوع، وعملتُ على دمج العتاد ضمن فريق من أربعة طلاب.">I wrote the ESP32 firmware, designed the printed enclosure and worked on hardware integration in a team of four.</p>
+          <p class="project-what" data-en="The result is a small medication cooler prototype that shows its temperature, sounds an alarm when it gets too warm and switches its own cooling." data-ar="والنتيجة نموذج أولي لمبرّد أدوية صغير يعرض درجة حرارته، ويُطلق تنبيهاً عند ارتفاعها، ويشغّل تبريده بنفسه.">The result is a small medication cooler prototype that shows its temperature, sounds an alarm when it gets too warm and switches its own cooling.</p>
+          <ul class="did">
+            <li><b data-en="Firmware" data-ar="البرنامج الثابت">Firmware</b> <span data-en="Sensing, display, alarm and relay control" data-ar="القياس والعرض والتنبيه والتحكم بالمرحّل">Sensing, display, alarm and relay control</span></li>
+            <li><b data-en="Enclosure" data-ar="الهيكل">Enclosure</b> <span data-en="Seven printed parts in Autodesk Fusion" data-ar="سبع قطع مطبوعة ببرنامج Autodesk Fusion">Seven printed parts in Autodesk Fusion</span></li>
+            <li><b data-en="Integration" data-ar="الدمج">Integration</b> <span data-en="Peltier assembly and electronics testing" data-ar="تجميع وحدة بلتييه واختبار الإلكترونيات">Peltier assembly and electronics testing</span></li>
+          </ul>
+          <div class="go">
+            <a class="btn btn-solid" href="/projects/medicine-cooler/"><span data-en="View case study" data-ar="اقرأ دراسة الحالة">View case study</span> <span class="arrow fwd" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M1 6h9.5M6.5 2l4 4-4 4"/></svg></span></a>
+            <a class="link" href="https://github.com/ahmedezeldin/medicine-cooler" target="_blank" rel="noopener"><span data-en="Code on GitHub" data-ar="الشيفرة على GitHub">Code on GitHub</span> <span class="arrow" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 10 10 2M3.5 2H10v6.5"/></svg></span></a>
           </div>
         </div>
+        <figure class="shot-side">
+          <a data-zoom href="/media/medicine-cooler-unit.jpg"><img src="/media/medicine-cooler-unit.jpg" width="615" height="640" loading="lazy" decoding="async" alt="The grey control unit powered on, its display reading “Medicine Cooler, 21.9 C, STATUS: COOLING ON”." data-alt-en="The grey control unit powered on, its display reading “Medicine Cooler, 21.9 C, STATUS: COOLING ON”." data-alt-ar="وحدة التحكم الرمادية أثناء التشغيل، وتعرض شاشتها «Medicine Cooler, 21.9 C, STATUS: COOLING ON»." /></a>
+          <figcaption data-en="Control unit running my firmware" data-ar="وحدة التحكم أثناء تشغيل برنامجي الثابت">Control unit running my firmware</figcaption>
+        </figure>
       </article>
     </div>
   </section>
 
-  <section id="skills">
+  <section id="about" class="sec">
+    <div class="wrap about">
+      <h2 class="sec-title" data-en="About" data-ar="نبذة عني">About</h2>
+      <p class="about-lead" data-en="I’m a second-year electrical engineering student at the University of Alberta, interested in power systems, sustainable technology and infrastructure." data-ar="أنا طالب هندسة كهربائية في السنة الثانية بجامعة ألبرتا، وأهتم بأنظمة الطاقة والتقنيات المستدامة والبنية التحتية.">I’m a second-year electrical engineering student at the University of Alberta, interested in power systems, sustainable technology and infrastructure.</p>
+      <div class="about-more">
+        <p data-en="My hands-on experience spans embedded programming, electronics and mechanical design. On the Medicine Cooler I worked across all three, from writing the control firmware to designing the enclosure and testing the assembled electronics." data-ar="تشمل خبرتي العملية برمجة الأنظمة المدمجة والإلكترونيات والتصميم الميكانيكي. وفي مبرّد الأدوية عملتُ في المجالات الثلاثة، من كتابة برنامج التحكم إلى تصميم الهيكل واختبار الإلكترونيات بعد تجميعها.">My hands-on experience spans embedded programming, electronics and mechanical design. On the Medicine Cooler I worked across all three, from writing the control firmware to designing the enclosure and testing the assembled electronics.</p>
+        <p data-en="Outside the classroom, I’m a junior executive with the Electrical Engineering Club. I’m also building my circuit simulation, PCB design and soldering skills through the club’s hardware design certificate." data-ar="خارج قاعات الدراسة، أنا عضو تنفيذي مبتدئ في نادي الهندسة الكهربائية، وأطوّر مهاراتي في محاكاة الدوائر وتصميم لوحات PCB واللحام من خلال شهادة النادي لتصميم الأجهزة.">Outside the classroom, I’m a junior executive with the Electrical Engineering Club. I’m also building my circuit simulation, PCB design and soldering skills through the club’s hardware design certificate.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="caps" aria-labelledby="caps-h">
     <div class="wrap">
-      <h2 class="h" data-en="Skills" data-ar="المهارات">Skills</h2>
-      <div class="skill-cols">
-        <div>
-          <h3 data-en="Technical" data-ar="تقنية">Technical</h3>
-          <ul class="chips">
-            <li data-en="Engineering design process" data-ar="عملية التصميم الهندسي">Engineering design process</li>
-            <li data-en="Embedded systems (ESP32, Arduino/C++)" data-ar="الأنظمة المدمجة (ESP32، لغة Arduino/C++)">Embedded systems (ESP32, Arduino/C++)</li>
-            <li data-en="CAD for 3D printing" data-ar="التصميم للطباعة ثلاثية الأبعاد">CAD for 3D printing</li>
-            <li data-en="Breadboard prototyping &amp; bench testing" data-ar="التجريب على لوحة التجارب والاختبار المخبري">Breadboard prototyping &amp; bench testing</li>
-            <li data-en="Systems thinking" data-ar="التفكير المنظومي">Systems thinking</li>
-            <li data-en="Technical reporting" data-ar="إعداد التقارير التقنية">Technical reporting</li>
-          </ul>
+      <h2 class="sec-title" id="caps-h" data-en="Technical skills" data-ar="المهارات التقنية">Technical skills</h2>
+      <div class="caps-grid">
+        <div class="cap-col">
+          <h3 data-en="Embedded and firmware" data-ar="الأنظمة المدمجة والبرامج الثابتة">Embedded and firmware</h3>
+          <ul><li data-en="Arduino C++ on the ESP32" data-ar="⁦Arduino C++⁩ على ESP32">Arduino C++ on the ESP32</li><li data-en="DS18B20 sensor over OneWire" data-ar="مستشعر DS18B20 عبر OneWire">DS18B20 sensor over OneWire</li><li data-en="SSD1306 OLED over I²C" data-ar="شاشة SSD1306 OLED عبر I²C">SSD1306 OLED over I²C</li><li data-en="Threshold control and alarms" data-ar="التحكم بحد التشغيل والتنبيهات">Threshold control and alarms</li></ul>
         </div>
-        <div>
-          <h3 data-en="Professional" data-ar="مهنية">Professional</h3>
-          <ul class="chips">
-            <li data-en="Teamwork &amp; collaboration" data-ar="العمل الجماعي والتعاون">Teamwork &amp; collaboration</li>
-            <li data-en="Communication &amp; presentation" data-ar="التواصل والعرض">Communication &amp; presentation</li>
-            <li data-en="Adaptability" data-ar="التكيّف">Adaptability</li>
-            <li data-en="Leadership" data-ar="القيادة">Leadership</li>
-            <li data-en="Attention to detail" data-ar="الانتباه للتفاصيل">Attention to detail</li>
-            <li data-en="Reliability under pressure" data-ar="الموثوقية تحت الضغط">Reliability under pressure</li>
-          </ul>
+        <div class="cap-col">
+          <h3 data-en="Electronics and testing" data-ar="الإلكترونيات والاختبار">Electronics and testing</h3>
+          <ul><li data-en="Prototype wiring" data-ar="توصيل النماذج الأولية">Prototype wiring</li><li data-en="Relay-switched loads" data-ar="أحمال تُبدَّل بمرحّل">Relay-switched loads</li><li data-en="Peltier cooling assembly" data-ar="تجميع التبريد بوحدة بلتييه">Peltier cooling assembly</li><li data-en="Bench testing" data-ar="الاختبار على الطاولة">Bench testing</li></ul>
+        </div>
+        <div class="cap-col">
+          <h3 data-en="Mechanical design" data-ar="التصميم الميكانيكي">Mechanical design</h3>
+          <ul><li>Autodesk Fusion</li><li data-en="Multi-part enclosures" data-ar="هياكل متعددة القطع">Multi-part enclosures</li><li data-en="Design for 3D printing in PLA" data-ar="التصميم للطباعة ثلاثية الأبعاد بخامة PLA">Design for 3D printing in PLA</li></ul>
+        </div>
+        <div class="cap-col cap-learn">
+          <h3 data-en="Currently learning" data-ar="أتعلّم حالياً">Currently learning</h3>
+          <ul><li data-en="Circuit simulation" data-ar="محاكاة الدوائر">Circuit simulation</li><li data-en="PCB design" data-ar="تصميم لوحات PCB">PCB design</li><li data-en="Soldering" data-ar="اللحام">Soldering</li></ul>
+          <p data-en="Through the EECERT Hardware Design Certificate, in progress until Winter 2027." data-ar="من خلال شهادة EECERT لتصميم الأجهزة، قيد الإنجاز حتى شتاء 2027.">Through the EECERT Hardware Design Certificate, in progress until Winter 2027.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="education">
-    <div class="wrap">
-      <h2 class="h" data-en="Education" data-ar="التعليم">Education</h2>
-
-      <div class="entry">
-        <div class="entry-head">
-          <span class="entry-org" data-en="University of Alberta" data-ar="جامعة ألبرتا">University of Alberta</span>
-          <span class="entry-date" data-en="Sept 2026 &ndash; Present" data-ar="سبتمبر 2026 – حتى الآن">Sept 2026 – Present</span>
+  <section id="experience" class="sec exp">
+    <div class="wrap exp-in">
+      <h2 class="sec-title" data-en="Experience and education" data-ar="الخبرة والتعليم">Experience and education</h2>
+      <div class="exp-main">
+        <h3 data-en="Engineering" data-ar="الهندسة">Engineering</h3>
+        <div class="role">
+          <p class="mono" data-en="Sept 2026 – Present" data-ar="سبتمبر 2026 – حتى الآن">Sept 2026 – Present</p>
+          <div><h4 data-en="B.Sc. Electrical Engineering" data-ar="بكالوريوس الهندسة الكهربائية">B.Sc. Electrical Engineering</h4><p class="org" data-en="University of Alberta, Edmonton" data-ar="جامعة ألبرتا، إدمنتون">University of Alberta, Edmonton</p></div>
         </div>
-        <span class="entry-role" data-en="B.Sc. Electrical Engineering (Traditional Program) &middot; Edmonton, AB" data-ar="بكالوريوس الهندسة الكهربائية (البرنامج التقليدي) · إدمنتون، ألبرتا">B.Sc. Electrical Engineering (Traditional Program) · Edmonton, AB</span>
-      </div>
-
-      <div class="entry">
-        <div class="entry-head">
-          <span class="entry-org" data-en="University of Alberta EE Club" data-ar="نادي الهندسة الكهربائية بجامعة ألبرتا">University of Alberta EE Club</span>
-          <span class="entry-date" data-en="Fall 2026 &ndash; Winter 2027 &middot; In Progress" data-ar="خريف 2026 – شتاء 2027 · قيد الإنجاز">Fall 2026 – Winter 2027 · In Progress</span>
+        <div class="role">
+          <p class="mono" data-en="Sept 2026 – Present" data-ar="سبتمبر 2026 – حتى الآن">Sept 2026 – Present</p>
+          <div><h4 data-en="Junior Executive, Clubroom Coordinator" data-ar="عضو تنفيذي مبتدئ، منسّق غرفة النادي">Junior Executive, Clubroom Coordinator</h4><p class="org" data-en="University of Alberta Electrical Engineering Club, Edmonton" data-ar="نادي الهندسة الكهربائية بجامعة ألبرتا، إدمنتون">University of Alberta Electrical Engineering Club, Edmonton</p><p data-en="Support day-to-day clubroom operations, including snack and locker sales and student assistance." data-ar="أدعم العمليات اليومية لغرفة النادي، ومنها بيع الوجبات الخفيفة وتأجير الخزائن ومساعدة الطلاب.">Support day-to-day clubroom operations, including snack and locker sales and student assistance.</p></div>
         </div>
-        <span class="entry-role" data-en="EECERT &ndash; Hardware Design Certificate &middot; Edmonton, AB" data-ar="EECERT – شهادة تصميم الأجهزة · إدمنتون، ألبرتا">EECERT – Hardware Design Certificate · Edmonton, AB</span>
-        <div class="coursework">
-          <b data-en="Modules: " data-ar="الوحدات: ">Modules: </b>
-          <span data-en="Breadboarding, Circuit Simulation, Arduino, PCB Design, Soldering"
-                data-ar="التجريب على لوحة التجارب، محاكاة الدوائر، Arduino، تصميم لوحات الدارات المطبوعة (PCB)، اللحام">
-            Breadboarding, Circuit Simulation, Arduino, PCB Design, Soldering
-          </span>
+        <div class="role">
+          <p class="mono" data-en="Fall 2026 – Winter 2027" data-ar="خريف 2026 – شتاء 2027">Fall 2026 – Winter 2027</p>
+          <div><h4 data-en="EECERT Hardware Design Certificate" data-ar="شهادة EECERT لتصميم الأجهزة">EECERT Hardware Design Certificate</h4><p class="org" data-en="University of Alberta Electrical Engineering Club, in progress" data-ar="نادي الهندسة الكهربائية بجامعة ألبرتا، قيد الإنجاز">University of Alberta Electrical Engineering Club, in progress</p><p data-en="Covers breadboarding, circuit simulation, Arduino, PCB design and soldering." data-ar="تشمل لوحة التجارب، ومحاكاة الدوائر، وArduino، وتصميم لوحات PCB، واللحام.">Covers breadboarding, circuit simulation, Arduino, PCB design and soldering.</p></div>
+        </div>
+        <div class="role">
+          <p class="mono" data-en="Sept 2025 – Apr 2026" data-ar="سبتمبر 2025 – أبريل 2026">Sept 2025 – Apr 2026</p>
+          <div><h4 data-en="Engineering Transfer Program" data-ar="برنامج التحويل الهندسي">Engineering Transfer Program</h4><p class="org" data-en="University of Lethbridge" data-ar="جامعة ليثبريدج">University of Lethbridge</p><p data-en="Completed first-year engineering, including the design course behind the Medicine Cooler." data-ar="أكملتُ السنة الأولى في الهندسة، ومنها مقرر التصميم الذي بنينا فيه مبرّد الأدوية.">Completed first-year engineering, including the design course behind the Medicine Cooler.</p></div>
         </div>
       </div>
-
-      <div class="entry">
-        <div class="entry-head">
-          <span class="entry-org" data-en="University of Lethbridge" data-ar="جامعة ليثبريدج">University of Lethbridge</span>
-          <span class="entry-date" data-en="Sept 2025 &ndash; Apr 2026" data-ar="سبتمبر 2025 – أبريل 2026">Sept 2025 – Apr 2026</span>
+      <div class="exp-side">
+        <h3 data-en="Other work" data-ar="أعمال أخرى">Other work</h3>
+        <div class="role">
+          <p class="mono" data-en="July 2026" data-ar="يوليو 2026">July 2026</p>
+          <h4 data-en="Guest Ambassador, Event Security" data-ar="سفير ضيوف، أمن الفعاليات">Guest Ambassador, Event Security</h4>
+          <p class="org" data-en="The Calgary Stampede, Calgary" data-ar="ستامبيد كالغاري، كالغاري">The Calgary Stampede, Calgary</p>
+          <p data-en="Kept guests safe at a large public event after completing mandatory safety training." data-ar="حافظتُ على سلامة الضيوف في فعالية عامة كبيرة بعد إكمال تدريب إلزامي على السلامة.">Kept guests safe at a large public event after completing mandatory safety training.</p>
         </div>
-        <span class="entry-role" data-en="Pre-Professional Engineering Transfer Program &middot; Lethbridge, AB" data-ar="برنامج التحويل الهندسي التمهيدي · ليثبريدج، ألبرتا">Pre-Professional Engineering Transfer Program · Lethbridge, AB</span>
-        <div class="coursework">
-          <b data-en="Relevant coursework: " data-ar="مقررات ذات صلة: ">Relevant coursework: </b>
-          <span data-en="Engineering Design, Engineering Mechanics (Statics), Accelerated Calculus I &amp; II, General Chemistry I &amp; II, Fundamentals of Programming I, Waves Optics and Sound, Writing for Engineering Students"
-                data-ar="التصميم الهندسي، الميكانيكا الهندسية (السكون)، التفاضل والتكامل المكثف I وII، الكيمياء العامة I وII، أساسيات البرمجة I، الموجات والبصريات والصوت، الكتابة لطلاب الهندسة">
-            Engineering Design, Engineering Mechanics (Statics), Accelerated Calculus I &amp; II, General Chemistry I &amp; II, Fundamentals of Programming I, Waves Optics and Sound, Writing for Engineering Students
-          </span>
+        <div class="role">
+          <p class="mono" data-en="Apr – July 2025" data-ar="أبريل – يوليو 2025">Apr – July 2025</p>
+          <h4 data-en="Sales Associate, seasonal" data-ar="مندوب مبيعات، موسمي">Sales Associate, seasonal</h4>
+          <p class="org" data-en="The Home Depot Canada, Calgary" data-ar="ذا هوم ديبوت كندا، كالغاري">The Home Depot Canada, Calgary</p>
+          <p data-en="Supported daily operations across several departments, following safety procedures for equipment and materials." data-ar="دعمتُ العمليات اليومية في عدة أقسام والتزمتُ بإجراءات السلامة عند التعامل مع المعدات والمواد.">Supported daily operations across several departments, following safety procedures for equipment and materials.</p>
         </div>
-      </div>
-
-      <div class="entry">
-        <div class="entry-head">
-          <span class="entry-org" data-en="Sir Winston Churchill High School" data-ar="مدرسة السير ونستون تشرشل الثانوية">Sir Winston Churchill High School</span>
-          <span class="entry-date" data-en="Sept 2022 &ndash; June 2024" data-ar="سبتمبر 2022 – يونيو 2024">Sept 2022 – June 2024</span>
-        </div>
-        <span class="entry-role" data-en="High School Diploma &middot; Calgary, AB" data-ar="الدبلوم الثانوي · كالغاري، ألبرتا">High School Diploma · Calgary, AB</span>
-      </div>
-    </div>
-  </section>
-
-  <section id="experience">
-    <div class="wrap">
-      <h2 class="h" data-en="Experience" data-ar="الخبرة">Experience</h2>
-
-      <div class="entry">
-        <div class="entry-head">
-          <span class="entry-org" data-en="University of Alberta Electrical Engineering Club" data-ar="نادي الهندسة الكهربائية بجامعة ألبرتا">University of Alberta Electrical Engineering Club</span>
-          <span class="entry-date" data-en="Sept 2026 &ndash; Present" data-ar="سبتمبر 2026 – حتى الآن">Sept 2026 – Present</span>
-        </div>
-        <span class="entry-role" data-en="Junior Executive &ndash; Clubroom Coordinator &middot; Edmonton, AB" data-ar="عضو تنفيذي مبتدئ – منسّق غرفة النادي · إدمنتون، ألبرتا">Junior Executive – Clubroom Coordinator · Edmonton, AB</span>
-        <ul>
-          <li data-en="Help maintain a welcoming, organized clubroom for Electrical Engineering students — supporting day-to-day operations including snack and locker sales and student assistance." data-ar="أساعد في الحفاظ على غرفة نادٍ منظمة ومرحِّبة لطلاب الهندسة الكهربائية — بدعم العمليات اليومية بما في ذلك بيع الوجبات الخفيفة وتأجير الخزائن ومساعدة الطلاب.">Help maintain a welcoming, organized clubroom for Electrical Engineering students — supporting day-to-day operations including snack and locker sales and student assistance.</li>
-          <li data-en="Collaborate with EE Club executives on activities that strengthen engagement within the Electrical Engineering student community." data-ar="أتعاون مع أعضاء الفريق التنفيذي لنادي الهندسة الكهربائية على أنشطة تعزز التفاعل داخل مجتمع طلاب الهندسة الكهربائية.">Collaborate with EE Club executives on activities that strengthen engagement within the Electrical Engineering student community.</li>
-        </ul>
-      </div>
-
-      <div class="entry">
-        <div class="entry-head">
-          <span class="entry-org" data-en="The Calgary Stampede" data-ar="ستامبيد كالغاري">The Calgary Stampede</span>
-          <span class="entry-date" data-en="July 2026 &middot; 1 month" data-ar="يوليو 2026 · شهر واحد">July 2026 · 1 month</span>
-        </div>
-        <span class="entry-role" data-en="Guest Ambassador &ndash; Event Security &middot; Calgary, AB" data-ar="سفير ضيوف – أمن الفعاليات · كالغاري، ألبرتا">Guest Ambassador – Event Security · Calgary, AB</span>
-        <ul>
-          <li data-en="Ensured guest safety and security at a large-scale public event while maintaining a positive, welcoming environment." data-ar="ضمنت سلامة وأمن الضيوف في فعالية عامة واسعة النطاق مع الحفاظ على بيئة إيجابية وترحيبية.">Ensured guest safety and security at a large-scale public event while maintaining a positive, welcoming environment.</li>
-          <li data-en="Completed mandatory safety training and followed strict corporate policies on conduct and confidentiality." data-ar="أكملت التدريب الإلزامي على السلامة والتزمت بسياسات صارمة تتعلق بالسلوك والسرية.">Completed mandatory safety training and followed strict corporate policies on conduct and confidentiality.</li>
-        </ul>
-      </div>
-
-      <div class="entry">
-        <div class="entry-head">
-          <span class="entry-org" data-en="The Home Depot Canada" data-ar="ذا هوم ديبوت كندا">The Home Depot Canada</span>
-          <span class="entry-date" data-en="Apr 2025 &ndash; Jul 2025" data-ar="أبريل 2025 – يوليو 2025">Apr 2025 – Jul 2025</span>
-        </div>
-        <span class="entry-role" data-en="Sales Associate (Seasonal) &middot; Calgary, AB" data-ar="مندوب مبيعات (موسمي) · كالغاري، ألبرتا">Sales Associate (Seasonal) · Calgary, AB</span>
-        <ul>
-          <li data-en="Supported daily floor operations in a fast-paced retail environment, assisting customers across multiple departments." data-ar="دعمت العمليات اليومية في صالة العرض ضمن بيئة تجزئة سريعة الوتيرة، وساعدت العملاء في أقسام متعددة.">Supported daily floor operations in a fast-paced retail environment, assisting customers across multiple departments.</li>
-          <li data-en="Maintained consistent reliability and followed workplace safety procedures during all scheduled shifts." data-ar="حافظت على موثوقية ثابتة والتزمت بإجراءات السلامة في جميع الورديات.">Maintained consistent reliability and followed workplace safety procedures during all scheduled shifts.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="looking">
-    <div class="wrap">
-      <h2 class="h" data-en="What I'm Looking For" data-ar="ما الذي أبحث عنه">What I'm Looking For</h2>
-      <div class="looking-grid">
-        <div class="looking-item">
-          <div class="label" data-en="Role" data-ar="الدور">Role</div>
-          <div class="value" data-en="Electrical Engineering Summer Intern / Student" data-ar="متدرب/طالب صيفي هندسة كهربائية">Electrical Engineering Summer Intern / Student</div>
-        </div>
-        <div class="looking-item">
-          <div class="label" data-en="Location" data-ar="الموقع">Location</div>
-          <div class="value" data-en="Calgary, AB" data-ar="كالغاري، ألبرتا">Calgary, AB</div>
-        </div>
-        <div class="looking-item">
-          <div class="label" data-en="Availability" data-ar="التوفر">Availability</div>
-          <div class="value" data-en="Summer 2027 &middot; 4 months" data-ar="صيف 2027 · 4 أشهر">Summer 2027 · 4 months</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="wrap">
-      <h2 class="h" data-en="Contact" data-ar="تواصل">Contact</h2>
-      <p data-en="Open to a Summer 2027 internship or student position (4 months) in Calgary. The fastest way to reach me is by email."
-         data-ar="متاح لتدريب أو وظيفة طالب صيفية (4 أشهر) في كالغاري لصيف 2027. أسرع طريقة للتواصل معي هي عبر البريد الإلكتروني.">
-        Open to a Summer 2027 internship or student position (4 months) in Calgary. The fastest way to reach me is by email.
-      </p>
-      <div class="contact-links">
-        <a class="btn btn-primary" dir="ltr" href="mailto:ahmedasaad19730@gmail.com" data-en="Email Me" data-ar="راسلني">Email Me</a>
-        <a class="btn btn-outline" dir="ltr" href="tel:+18254494924" data-en="Call" data-ar="اتصل">Call</a>
-        <a class="btn btn-outline" href="https://www.linkedin.com/in/ahmed-ezeldin-1aa757217/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn btn-outline" href="https://github.com/ahmedezeldin" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
   </section>
 </main>
 
-<footer>&copy; 2026 Ahmed Ezeldin &middot; <a class="to-top" href="#top" data-en="Back to top ↑" data-ar="العودة إلى الأعلى ↑">Back to top ↑</a></footer>
-
-<dialog id="lightbox" aria-label="Project photo">
-  <img src="" alt="" />
-  <button type="button" data-en="Close" data-ar="إغلاق">Close</button>
-</dialog>
-
-<script>
-  const langToggle = document.getElementById('lang-toggle');
-  let currentLang = 'en';
-  const titles = {
-    en: document.title,
-    ar: 'أحمد عزالدين — طالب هندسة كهربائية، جامعة ألبرتا'
-  };
-  function applyLang(lang) {
-    currentLang = lang === 'ar' ? 'ar' : 'en';
-    document.documentElement.lang = currentLang;
-    document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
-    document.querySelectorAll('[data-en][data-ar]').forEach(el => {
-      el.textContent = el.dataset[currentLang];
-    });
-    document.querySelectorAll('[data-alt-en][data-alt-ar]').forEach(el => {
-      el.alt = currentLang === 'ar' ? el.dataset.altAr : el.dataset.altEn;
-    });
-    document.title = titles[currentLang];
-    document.querySelectorAll('[data-label-en][data-label-ar]').forEach(el => {
-      el.setAttribute('aria-label', currentLang === 'ar' ? el.dataset.labelAr : el.dataset.labelEn);
-    });
-    langToggle.setAttribute('aria-label', currentLang === 'ar' ? 'Switch to English' : 'Switch to Arabic');
-    langToggle.setAttribute('aria-pressed', String(currentLang === 'ar'));
-    langToggle.lang = 'en';
-  }
-  // Storage can be unavailable in private or restricted browser contexts.
-  try { applyLang(localStorage.getItem('portfolio-language')); } catch { applyLang('en'); }
-  langToggle.addEventListener('click', () => {
-    applyLang(currentLang === 'en' ? 'ar' : 'en');
-    try { localStorage.setItem('portfolio-language', currentLang); } catch { /* Preference is optional. */ }
-  });
-
-  // Highlight the section currently in view in the header navigation.
-  const navLinks = [...document.querySelectorAll('.sec-nav a')];
-  if ('IntersectionObserver' in window && navLinks.length) {
-    const setCurrent = id => navLinks.forEach(link => {
-      if (link.hash === '#' + id) link.setAttribute('aria-current', 'true');
-      else link.removeAttribute('aria-current');
-    });
-    const atBottom = () => window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-    const lastId = navLinks[navLinks.length - 1].hash.slice(1);
-    const sectionObserver = new IntersectionObserver(entries => {
-      if (atBottom()) return;
-      entries.forEach(entry => { if (entry.isIntersecting) setCurrent(entry.target.id); });
-    }, { rootMargin: '-25% 0px -70% 0px' });
-    // The last section is too short to reach the trigger band, so light it up at the page end.
-    let wasBottom = false;
-    window.addEventListener('scroll', () => {
-      const bottom = atBottom();
-      if (bottom && !wasBottom) setCurrent(lastId);
-      else if (!bottom && wasBottom) {
-        // Leaving the page end: fall back to the last section whose top is above the trigger line.
-        const line = window.innerHeight * 0.3;
-        let id = navLinks[0].hash.slice(1);
-        navLinks.forEach(link => {
-          const el = document.querySelector(link.hash);
-          if (el && el.getBoundingClientRect().top <= line) id = el.id;
-        });
-        setCurrent(id);
-      }
-      wasBottom = bottom;
-    }, { passive: true });
-    navLinks.forEach(link => {
-      const target = document.querySelector(link.hash);
-      if (target) sectionObserver.observe(target);
-    });
-  }
-
-  // Open project photos in a viewer instead of navigating away.
-  const lightbox = document.getElementById('lightbox');
-  if (lightbox && typeof lightbox.showModal === 'function') {
-    const lightboxImg = lightbox.querySelector('img');
-    document.querySelectorAll('.project-media a').forEach(link => {
-      link.addEventListener('click', event => {
-        event.preventDefault();
-        const thumb = link.querySelector('img');
-        lightboxImg.src = link.href;
-        lightboxImg.alt = thumb.alt;
-        lightbox.showModal();
-      });
-    });
-    lightbox.querySelector('button').addEventListener('click', () => lightbox.close());
-    lightbox.addEventListener('click', event => { if (event.target === lightbox) lightbox.close(); });
-  }
-</script>
-
+<section id="contact" class="contact slab">
+  <div class="wrap">
+    <h2 data-en="Looking for an electrical engineering intern?" data-ar="تبحثون عن متدرب في الهندسة الكهربائية؟">Looking for an electrical engineering intern?</h2>
+    <div class="contact-grid">
+      <div>
+        <p data-en="I’m available for four months in Summer 2027, in Calgary. Email is the fastest way to reach me." data-ar="أنا متاح لمدة أربعة أشهر في صيف 2027 في كالغاري. البريد الإلكتروني أسرع طريقة للتواصل معي.">I’m available for four months in Summer 2027, in Calgary. Email is the fastest way to reach me.</p>
+        <div class="mail-row"><a class="mail" dir="ltr" href="mailto:ahmedasaad19730@gmail.com">ahmedasaad19730@gmail.com</a>
+        <button type="button" class="copy" id="copy-email" data-copy="ahmedasaad19730@gmail.com" hidden data-en="Copy email" data-ar="نسخ البريد">Copy email</button></div>
+        <p id="copy-status" role="status"></p>
+      </div>
+      <ul class="contact-list">
+        <li><a href="https://www.linkedin.com/in/ahmed-ezeldin-1aa757217/" target="_blank" rel="noopener"><span>LinkedIn</span> <span class="arrow" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 10 10 2M3.5 2H10v6.5"/></svg></span></a></li>
+        <li><a href="https://github.com/ahmedezeldin" target="_blank" rel="noopener"><span>GitHub</span> <span class="arrow" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 10 10 2M3.5 2H10v6.5"/></svg></span></a></li>
+        <li><a href="/Ahmed_Ezeldin_Resume.pdf" download="Ahmed_Ezeldin_Resume.pdf"><span data-en="Download résumé" data-ar="تحميل السيرة الذاتية">Download résumé</span> <span class="arrow down" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v9.5M2 6.8l4 4 4-4"/></svg></span></a></li>
+        <li><a href="tel:+18254494924"><span data-en="Phone" data-ar="الهاتف">Phone</span> <bdi>(825) 449-4924</bdi></a></li>
+      </ul>
+    </div>
+    <footer class="foot"><span data-en="© 2026 Ahmed Ezeldin" data-ar="© 2026 أحمد عزالدين">© 2026 Ahmed Ezeldin</span> <a href="#top" data-en="Back to top" data-ar="العودة إلى الأعلى">Back to top</a></footer>
+  </div>
+</section>
+<dialog id="lightbox" aria-label="Project photo" data-label-en="Project photo" data-label-ar="صورة المشروع"><img src="data:," alt="" /><button type="button" data-en="Close" data-ar="إغلاق">Close</button></dialog>
 <script type="importmap">
 { "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
 } }
 </script>
-<script type="module" src="/js/cooler-explorer.js?v=4"></script>
+<script type="module" src="/js/site.js?v=8"></script>
+<script type="module" src="/js/hero.js?v=8"></script>
+<!-- Cloudflare Web Analytics -->
+<script type="module">
+if (['ahmedezeldin.com', 'www.ahmedezeldin.com'].includes(location.hostname)) {
+  const beacon = document.createElement('script');
+  beacon.type = 'module';
+  beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  beacon.dataset.cfBeacon = '{"token":"a64079b9f8e04314a41dfc223f9b2ab8"}';
+  document.body.appendChild(beacon);
+}
+</script>
+<!-- End Cloudflare Web Analytics -->
 </body>
 </html>

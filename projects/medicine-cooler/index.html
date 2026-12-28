@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en" data-title-ar="دراسة حالة: مبرّد الأدوية، أحمد عزالدين">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Medicine Cooler case study, Ahmed Ezeldin</title>
+<meta name="description" content="Case study of a four-student medication cooler prototype: 3D-printed enclosure, ESP32 firmware, Peltier cooling, test results and limitations." />
+<meta name="author" content="Ahmed Ezeldin" />
+<meta name="theme-color" content="#F7F7F5" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#1D2023" media="(prefers-color-scheme: dark)" />
+<meta name="color-scheme" content="light dark" />
+<link rel="canonical" href="https://ahmedezeldin.com/projects/medicine-cooler/" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.png" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Ahmed Ezeldin" />
+<meta property="og:url" content="https://ahmedezeldin.com/projects/medicine-cooler/" />
+<meta property="og:title" content="Medicine Cooler case study, Ahmed Ezeldin" />
+<meta property="og:description" content="Case study of a four-student medication cooler prototype: 3D-printed enclosure, ESP32 firmware, Peltier cooling, test results and limitations." />
+<meta property="og:image" content="https://ahmedezeldin.com/og-medicine-cooler.png" />
+<meta property="og:image:alt" content="Medicine Cooler case study, with a photo of the prototype" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<script>try { if (localStorage.getItem('portfolio-language') === 'ar') { document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl'; } } catch {} document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css?v=8">
+</head>
+<body>
+<a class="skip" href="#top" data-en="Skip to content" data-ar="انتقل إلى المحتوى">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a href="/" class="brand" aria-label="Ahmed Ezeldin, home" data-label-en="Ahmed Ezeldin, home" data-label-ar="أحمد عزالدين، الرئيسية"><span class="brand-name" data-en="Ahmed Ezeldin" data-ar="أحمد عزالدين">Ahmed Ezeldin</span></a>
+    <nav class="nav" id="site-nav" aria-label="Main" data-label-en="Main" data-label-ar="الرئيسية">
+      <a href="/#work" data-en="Work" data-ar="الأعمال">Work</a>
+      <a href="/#about" data-en="About" data-ar="نبذة عني">About</a>
+      <a href="/#experience" data-en="Experience" data-ar="الخبرة">Experience</a>
+      <a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a>
+    </nav>
+    <button id="lang-toggle" type="button" lang="ar">العربية</button>
+    <a class="top-cv" href="/Ahmed_Ezeldin_Resume.pdf" target="_blank" rel="noopener"><span data-en="Résumé" data-ar="السيرة الذاتية">Résumé</span> <span class="arrow" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 10 10 2M3.5 2H10v6.5"/></svg></span></a>
+    <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-en="Menu" data-ar="القائمة">Menu</button>
+  </div>
+</header>
+<main id="top" tabindex="-1">
+<header class="case-head"><div class="wrap case-head-in">
+<p class="back"><a class="link" href="/#work"><span class="arrow back" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M11 6H1.5M5.5 2l-4 4 4 4"/></svg></span> <span data-en="Back to portfolio" data-ar="العودة إلى الموقع">Back to portfolio</span></a></p>
+<div class="case-title"><h1 data-en="Medicine Cooler" data-ar="مبرّد الأدوية">Medicine Cooler</h1>
+<p data-en="A prototype that reads the temperature around stored medication, displays it, sounds an alarm when it gets too warm, and switches cooling on and off." data-ar="نموذج أولي يقيس درجة الحرارة حول الأدوية المخزّنة ويعرضها، ويُطلق تنبيهاً صوتياً عند ارتفاعها، ويشغّل التبريد ويوقفه.">A prototype that reads the temperature around stored medication, displays it, sounds an alarm when it gets too warm, and switches cooling on and off.</p></div>
+<figure class="case-shot"><a data-zoom href="/media/medicine-cooler-unit.jpg"><img src="/media/medicine-cooler-unit.jpg" width="615" height="640" fetchpriority="high"
+          alt="The 3D-printed control unit powered on, its OLED reading “Medicine Cooler, 21.9 C, STATUS: COOLING ON”, beside the open electronics box and its wiring."
+          data-alt-en="The 3D-printed control unit powered on, its OLED reading “Medicine Cooler, 21.9 C, STATUS: COOLING ON”, beside the open electronics box and its wiring."
+          data-alt-ar="وحدة التحكم المطبوعة ثلاثية الأبعاد أثناء التشغيل، وتعرض شاشتها «Medicine Cooler, 21.9 C, STATUS: COOLING ON»، بجانب صندوق الإلكترونيات المفتوح وأسلاكه." /></a></figure>
+<h2 class="vh" data-en="Project summary" data-ar="ملخص المشروع">Project summary</h2>
+<dl class="facts" id="overview">
+<div><dt data-en="Team" data-ar="الفريق">Team</dt><dd data-en="Four engineering students" data-ar="أربعة طلاب هندسة">Four engineering students</dd></div>
+<div><dt data-en="My contributions" data-ar="مساهماتي">My contributions</dt><dd data-en="ESP32 firmware, enclosure design, cooling-stage assembly and electronics testing" data-ar="البرنامج الثابت لمتحكم ESP32، وتصميم الهيكل، وتجميع مرحلة التبريد، واختبار الإلكترونيات">ESP32 firmware, enclosure design, cooling-stage assembly and electronics testing</dd></div>
+<div><dt data-en="Technologies" data-ar="التقنيات">Technologies</dt><dd data-en="ESP32, Arduino C++, Autodesk Fusion, 3D printing in PLA" data-ar="ESP32 و⁦Arduino C++⁩ وAutodesk Fusion والطباعة ثلاثية الأبعاد بخامة PLA">ESP32, Arduino C++, Autodesk Fusion, 3D printing in PLA</dd></div>
+<div><dt data-en="Demonstrated functionality" data-ar="وظائف أُثبت عملها">Demonstrated functionality</dt><dd data-en="Temperature sensing, display, alarm and relay control" data-ar="قياس الحرارة والعرض والتنبيه والتحكم بالمرحّل">Temperature sensing, display, alarm and relay control</dd></div>
+<div><dt data-en="Thermal performance" data-ar="الأداء الحراري">Thermal performance</dt><dd data-en="Approximately 15 °C observed in testing, against a 2–8 °C design target" data-ar="نحو ⁦15 °C⁩ لوحظت أثناء الاختبار، مقابل هدف تصميم ⁦2–8 °C⁩">Approximately 15 °C observed in testing, against a 2–8 °C design target</dd></div>
+<div><dt data-en="Status" data-ar="الحالة">Status</dt><dd data-en="Course prototype for ENGG 1600, University of Lethbridge, Winter 2026. Not validated for medication storage." data-ar="نموذج أولي لمقرر ⁦ENGG 1600⁩، جامعة ليثبريدج، شتاء 2026. لم يُعتمد لحفظ الأدوية.">Course prototype for ENGG 1600, University of Lethbridge, Winter 2026. Not validated for medication storage.</dd></div>
+</dl></div></header>
+<div class="wrap case-body"><details class="toc-m"><summary data-en="On this page" data-ar="في هذه الصفحة">On this page</summary><ol><li><a href="#problem"><span class="mono">01</span><span data-en="Problem and requirements" data-ar="المشكلة والمتطلبات">Problem and requirements</span></a></li><li><a href="#role"><span class="mono">02</span><span data-en="My contributions and the team" data-ar="مساهماتي والفريق">My contributions and the team</span></a></li><li><a href="#prototype"><span class="mono">03</span><span data-en="The prototype" data-ar="النموذج الأولي">The prototype</span></a></li><li><a href="#system"><span class="mono">04</span><span data-en="System architecture" data-ar="بنية النظام">System architecture</span></a></li><li><a href="#model"><span class="mono">05</span><span data-en="3D breakdown" data-ar="العرض ثلاثي الأبعاد">3D breakdown</span></a></li><li><a href="#decisions"><span class="mono">06</span><span data-en="Decisions and tradeoffs" data-ar="القرارات والمفاضلات">Decisions and tradeoffs</span></a></li><li><a href="#firmware"><span class="mono">07</span><span data-en="Firmware and control logic" data-ar="البرنامج الثابت ومنطق التحكم">Firmware and control logic</span></a></li><li><a href="#testing"><span class="mono">08</span><span data-en="Testing and results" data-ar="الاختبار والنتائج">Testing and results</span></a></li><li><a href="#limits"><span class="mono">09</span><span data-en="Limitations and next steps" data-ar="القيود والخطوات التالية">Limitations and next steps</span></a></li></ol></details><nav class="toc" data-spy aria-label="On this page" data-label-en="On this page" data-label-ar="في هذه الصفحة"><ol><li><a href="#problem"><span class="mono">01</span><span data-en="Problem and requirements" data-ar="المشكلة والمتطلبات">Problem and requirements</span></a></li><li><a href="#role"><span class="mono">02</span><span data-en="My contributions and the team" data-ar="مساهماتي والفريق">My contributions and the team</span></a></li><li><a href="#prototype"><span class="mono">03</span><span data-en="The prototype" data-ar="النموذج الأولي">The prototype</span></a></li><li><a href="#system"><span class="mono">04</span><span data-en="System architecture" data-ar="بنية النظام">System architecture</span></a></li><li><a href="#model"><span class="mono">05</span><span data-en="3D breakdown" data-ar="العرض ثلاثي الأبعاد">3D breakdown</span></a></li><li><a href="#decisions"><span class="mono">06</span><span data-en="Decisions and tradeoffs" data-ar="القرارات والمفاضلات">Decisions and tradeoffs</span></a></li><li><a href="#firmware"><span class="mono">07</span><span data-en="Firmware and control logic" data-ar="البرنامج الثابت ومنطق التحكم">Firmware and control logic</span></a></li><li><a href="#testing"><span class="mono">08</span><span data-en="Testing and results" data-ar="الاختبار والنتائج">Testing and results</span></a></li><li><a href="#limits"><span class="mono">09</span><span data-en="Limitations and next steps" data-ar="القيود والخطوات التالية">Limitations and next steps</span></a></li></ol></nav>
+<div class="chapters"><section class="ch" id="problem"><h2><span class="mono" aria-hidden="true">01</span><span data-en="Problem and requirements" data-ar="المشكلة والمتطلبات">Problem and requirements</span></h2>
+<p class="lede" data-en="Some medication, insulin included, has to stay between 2 and 8 °C." data-ar="بعض الأدوية، ومنها الإنسولين، يجب أن يبقى بين 2 و8 درجات مئوية.">Some medication, insulin included, has to stay between 2 and 8 °C.</p>
+<ul class="ruled">
+<li data-en="Hold the storage space at 2–8 °C" data-ar="إبقاء مساحة التخزين عند ⁦2–8 °C⁩">Hold the storage space at 2–8 °C</li>
+<li data-en="Show the temperature in real time" data-ar="عرض درجة الحرارة لحظياً">Show the temperature in real time</li>
+<li data-en="Warn the user when it leaves the range" data-ar="تنبيه المستخدم عند الخروج عن النطاق">Warn the user when it leaves the range</li>
+<li data-en="Turn cooling on and off automatically" data-ar="تشغيل التبريد وإيقافه تلقائياً">Turn cooling on and off automatically</li>
+</ul>
+</section>
+<section class="ch" id="role"><h2><span class="mono" aria-hidden="true">02</span><span data-en="My contributions and the team" data-ar="مساهماتي والفريق">My contributions and the team</span></h2>
+<div class="two"><div><h3 data-en="What I did" data-ar="ما أنجزتُه">What I did</h3><ul class="ruled">
+<li data-en="Wrote the ESP32 firmware in Arduino C++" data-ar="كتبتُ البرنامج الثابت لمتحكم ESP32 بلغة ⁦Arduino C++⁩">Wrote the ESP32 firmware in Arduino C++</li>
+<li data-en="Designed the seven-part enclosure and its insulation layout in Autodesk Fusion" data-ar="صمّمتُ الهيكل المكوّن من سبع قطع وتخطيط العزل فيه ببرنامج Autodesk Fusion">Designed the seven-part enclosure and its insulation layout in Autodesk Fusion</li>
+<li data-en="Assembled the Peltier cooling stage" data-ar="جمّعتُ مرحلة التبريد بوحدة بلتييه">Assembled the Peltier cooling stage</li>
+<li data-en="Bench-tested the sensing and control electronics" data-ar="اختبرتُ إلكترونيات القياس والتحكم على الطاولة">Bench-tested the sensing and control electronics</li>
+</ul></div><div><h3 data-en="What the team shared" data-ar="ما تشاركه الفريق">What the team shared</h3><ul class="ruled">
+<li data-en="Taking the project from design to prototype" data-ar="نقل المشروع من التصميم إلى النموذج الأولي">Taking the project from design to prototype</li>
+<li data-en="System architecture and component selection, which I contributed to" data-ar="بنية النظام واختيار المكونات، وقد ساهمتُ فيهما">System architecture and component selection, which I contributed to</li>
+<li data-en="Demonstrating the prototype" data-ar="عرض النموذج الأولي">Demonstrating the prototype</li>
+</ul></div></div>
+</section>
+<section class="ch" id="prototype"><h2><span class="mono" aria-hidden="true">03</span><span data-en="The prototype" data-ar="النموذج الأولي">The prototype</span></h2>
+<div class="build"><figure><div class="annot" dir="ltr">
+            <a data-zoom href="/media/medicine-cooler-build.jpg"><img src="/media/medicine-cooler-build.jpg" width="615" height="640" loading="lazy" decoding="async"
+              alt="The prototype on a table: an open orange and teal printed enclosure with a heat sink and fan on one wall, and a black electronics box holding a relay module and wiring."
+              data-alt-en="The prototype on a table: an open orange and teal printed enclosure with a heat sink and fan on one wall, and a black electronics box holding a relay module and wiring."
+              data-alt-ar="النموذج الأولي على طاولة: هيكل مطبوع مفتوح بالبرتقالي والأزرق المخضر مع مشتت حرارة ومروحة على أحد جدرانه، وصندوق إلكترونيات أسود يضم وحدة مرحّل وأسلاكاً." /></a>
+            <span class="pin" style="left:38%;top:43%" aria-hidden="true">1</span>
+            <span class="pin" style="left:62%;top:25%" aria-hidden="true">2</span>
+            <span class="pin" style="left:75%;top:37%" aria-hidden="true">3</span>
+            <span class="pin" style="left:43%;top:70%" aria-hidden="true">4</span>
+            <span class="pin" style="left:15%;top:86%" aria-hidden="true">5</span>
+            <span class="pin" style="left:86%;top:61%" aria-hidden="true">6</span>
+          </div>
+        </figure><div><ol class="key">
+            <li data-en="Outer shell, printed in two halves that join down the middle" data-ar="الغلاف الخارجي، مطبوع على نصفين يلتقيان في المنتصف">Outer shell, printed in two halves that join down the middle</li>
+            <li data-en="Heat sink inside the compartment" data-ar="مشتت حرارة داخل الحجرة">Heat sink inside the compartment</li>
+            <li data-en="Fan mounted on the outside wall" data-ar="مروحة مثبتة على الجدار الخارجي">Fan mounted on the outside wall</li>
+            <li data-en="Relay module, which switches the cooling stage" data-ar="وحدة المرحّل التي تبدّل مرحلة التبريد">Relay module, which switches the cooling stage</li>
+            <li data-en="Electronics box with the control wiring" data-ar="صندوق الإلكترونيات وأسلاك التحكم">Electronics box with the control wiring</li>
+            <li data-en="Cooling-stage leads, not connected in this photo" data-ar="أطراف مرحلة التبريد، غير موصولة في هذه الصورة">Cooling-stage leads, not connected in this photo</li>
+          </ol></div></div>
+</section>
+<section class="ch" id="system"><h2><span class="mono" aria-hidden="true">04</span><span data-en="System architecture" data-ar="بنية النظام">System architecture</span></h2>
+<p data-en="One temperature sensor feeds the ESP32. On every pass through its loop, the firmware compares the reading with a cutoff and updates three outputs. The relay lets a 3.3 V logic pin switch the separately powered cooling stage." data-ar="يغذّي مستشعر حرارة واحد متحكم ESP32. وفي كل دورة، يقارن البرنامج الثابت القراءة بحد التشغيل ويحدّث ثلاثة مخارج. ويتيح المرحّل لطرف منطقي بجهد ⁦3.3 V⁩ تبديل مرحلة التبريد ذات التغذية المنفصلة.">One temperature sensor feeds the ESP32. On every pass through its loop, the firmware compares the reading with a cutoff and updates three outputs. The relay lets a 3.3 V logic pin switch the separately powered cooling stage.</p>
+<figure><div class="flow">
+<div class="node"><b>DS18B20</b><span data-en="Temperature sensor" data-ar="مستشعر الحرارة">Temperature sensor</span><small data-en="GPIO 4, 4.7 kΩ pull-up" data-ar="⁦GPIO 4⁩، مقاومة رفع ⁦4.7 kΩ⁩">GPIO 4, 4.7 kΩ pull-up</small></div>
+<div class="wire" aria-hidden="true"></div>
+<div class="node node-main"><b>ESP32</b><span data-en="Compares the reading with the cutoff" data-ar="يقارن القراءة بحد التشغيل">Compares the reading with the cutoff</span></div>
+<div class="wire" aria-hidden="true"></div>
+<ul class="outs">
+<li class="node"><b data-en="OLED display" data-ar="شاشة OLED">OLED display</b><span data-en="Temperature and status" data-ar="الحرارة والحالة">Temperature and status</span><small data-en="I²C, GPIO 21 and 22" data-ar="I²C، ⁦GPIO 21⁩ و22">I²C, GPIO 21 and 22</small></li>
+<li class="node"><b data-en="Buzzer" data-ar="الصفارة">Buzzer</b><span data-en="Faster as it gets warmer" data-ar="أسرع كلما ارتفعت الحرارة">Faster as it gets warmer</span><small>GPIO 18</small></li>
+<li class="node"><b data-en="Relay" data-ar="المرحّل">Relay</b><span data-en="On above the cutoff" data-ar="يعمل فوق حد التشغيل">On above the cutoff</span><small>GPIO 5</small></li>
+</ul>
+<div class="wire" aria-hidden="true"></div>
+<div class="node node-pow"><b data-en="Peltier stage" data-ar="مرحلة بلتييه">Peltier stage</b><span data-en="Heat sink and fan" data-ar="مشتت حرارة ومروحة">Heat sink and fan</span><small data-en="12 V wall adapter" data-ar="محوّل جداري ⁦12 V⁩">12 V wall adapter</small></div>
+</div></figure>
+</section>
+<section class="ch" id="model"><h2><span class="mono" aria-hidden="true">05</span><span data-en="3D breakdown" data-ar="العرض ثلاثي الأبعاد">3D breakdown</span></h2>
+<p data-en="The enclosure is a stack: outer shell, insulation, inner liner, lid. The cooling stage sits on one side wall and the electronics box on the other." data-ar="الهيكل طبقات: غلاف خارجي، ثم عزل، ثم بطانة داخلية، ثم غطاء. وتقع مرحلة التبريد على أحد الجدارين الجانبيين وصندوق الإلكترونيات على الآخر.">The enclosure is a stack: outer shell, insulation, inner liner, lid. The cooling stage sits on one side wall and the electronics box on the other.</p><div class="explorer" id="explorer">
+            <div class="explorer-stage">
+              <img class="explorer-poster" src="/media/cooler-exploded-view.webp" width="1400" height="1120" loading="lazy" decoding="async"
+                alt="Exploded 3D render of the design: lid at the top, then the inner liner, the insulation and the two-tone outer shell, with the electronics box on one side and the heat sink and fan on the other."
+                data-alt-en="Exploded 3D render of the design: lid at the top, then the inner liner, the insulation and the two-tone outer shell, with the electronics box on one side and the heat sink and fan on the other."
+                data-alt-ar="رسم ثلاثي الأبعاد مفكك للهيكل: الغطاء في الأعلى، ثم البطانة الداخلية، فالعزل، فالغلاف الخارجي ثنائي اللون، مع صندوق الإلكترونيات على جانب والمشتت والمروحة على الجانب الآخر." />
+              <canvas aria-hidden="true"></canvas>
+              <div class="explorer-labels" aria-hidden="true"></div>
+            </div>
+            <div class="explorer-side">
+              <div class="parts">
+                <h3 data-en="Seven printed parts" data-ar="سبع قطع مطبوعة">Seven printed parts</h3>
+                <ul>
+                  <li data-en="Two insulated outer shell halves" data-ar="نصفا الغلاف الخارجي المعزول">Two insulated outer shell halves</li>
+                  <li data-en="Inner liner" data-ar="البطانة الداخلية">Inner liner</li>
+                  <li data-en="Insulation cap" data-ar="غطاء العزل">Insulation cap</li>
+                  <li data-en="Electronics box and its lid" data-ar="صندوق الإلكترونيات وغطاؤه">Electronics box and its lid</li>
+                  <li data-en="User lid" data-ar="غطاء المستخدم">User lid</li>
+                </ul>
+                <p class="note" data-en="This render shows the intended finished design, not a photo of the prototype." data-ar="يعرض هذا الرسم التصميم النهائي المقصود، وليس صورة للنموذج الأولي.">This render shows the intended finished design, not a photo of the prototype.</p>
+              </div>
+              <div class="explorer-panel">
+                <div class="explorer-tabs" role="group" aria-label="3D views" data-label-en="3D views" data-label-ar="مشاهد النموذج">
+                  <button type="button" aria-pressed="true" data-en="Assembled" data-ar="مجمّع">Assembled</button>
+                  <button type="button" aria-pressed="false" data-en="Enclosure" data-ar="الهيكل">Enclosure</button>
+                  <button type="button" aria-pressed="false" data-en="Cooling stage" data-ar="مرحلة التبريد">Cooling stage</button>
+                  <button type="button" aria-pressed="false" data-en="Electronics" data-ar="الإلكترونيات">Electronics</button>
+                  <button type="button" aria-pressed="false" data-en="Control logic" data-ar="منطق التحكم">Control logic</button>
+                </div>
+                <ol class="explorer-steps" aria-live="polite">
+                  <li class="is-active"><p data-en="The intended finished design, with the shell halves joined, the wiring hidden and the electronics box fixed to the side. The real prototype did not reach this stage." data-ar="التصميم النهائي المقصود: نصفا الغلاف ملتصقان، والأسلاك مخفية، وصندوق الإلكترونيات مثبت على الجانب. لم يصل النموذج الأولي الفعلي إلى هذه المرحلة.">The intended finished design, with the shell halves joined, the wiring hidden and the electronics box fixed to the side. The real prototype did not reach this stage.</p></li>
+                  <li><p data-en="Insulation sits between the outer shell and the inner liner that would hold the medication." data-ar="يقع العزل بين الغلاف الخارجي والبطانة الداخلية المخصصة لحفظ الأدوية.">Insulation sits between the outer shell and the inner liner that would hold the medication.</p></li>
+                  <li><p data-en="A Peltier module moves heat out of the liner to a heat sink and fan, switched by the relay." data-ar="تنقل وحدة بلتييه الحرارة من البطانة إلى مشتت ومروحة، ويبدّلها المرحّل.">A Peltier module moves heat out of the liner to a heat sink and fan, switched by the relay.</p></li>
+                  <li><p data-en="The ESP32, relay and buzzer sit in the box, with the OLED facing out." data-ar="يوجد ESP32 والمرحّل والصفارة داخل الصندوق، وتتجه شاشة OLED إلى الخارج.">The ESP32, relay and buzzer sit in the box, with the OLED facing out.</p></li>
+                  <li><p data-en="The firmware’s rule at its 20 °C demo cutoff, played with a simulated reading." data-ar="قاعدة البرنامج الثابت عند حد العرض ⁦20 °C⁩، مع قراءة محاكاة.">The firmware’s rule at its 20 °C demo cutoff, played with a simulated reading.</p><div class="explorer-hud" aria-live="off"></div></li>
+                </ol>
+                <p class="note" data-en="Drag the model sideways to turn it." data-ar="اسحب النموذج جانبياً لتدويره.">Drag the model sideways to turn it.</p>
+              </div>
+              <button type="button" class="btn" id="explorer-open" aria-expanded="false" aria-controls="explorer" hidden data-en="Open 3D breakdown" data-ar="فتح العرض ثلاثي الأبعاد">Open 3D breakdown</button>
+              <p class="explorer-status note" role="status"></p>
+</div></div>
+</section>
+<section class="ch" id="decisions"><h2><span class="mono" aria-hidden="true">06</span><span data-en="Decisions and tradeoffs" data-ar="القرارات والمفاضلات">Decisions and tradeoffs</span></h2>
+<div class="decide">
+<div><h3 data-en="Electronics in their own box" data-ar="الإلكترونيات في صندوق منفصل">Electronics in their own box</h3><p data-en="The cooler exists to carry medication. Putting the electronics inside would have left too little room for it. The cost is a second box and exposed wiring between the two." data-ar="وُجد المبرّد لحمل الأدوية، ووضع الإلكترونيات داخله كان سيترك لها مساحة ضيقة جداً. والثمن صندوق ثانٍ وأسلاك مكشوفة بين الاثنين.">The cooler exists to carry medication. Putting the electronics inside would have left too little room for it. The cost is a second box and exposed wiring between the two.</p></div>
+<div><h3 data-en="Seven parts to fit the printer" data-ar="سبع قطع لتناسب الطابعة">Seven parts to fit the printer</h3><p data-en="Some parts, such as the outer casing, would have been better as one piece. They were larger than the print area, so I split them into sections that join." data-ar="كان من الأفضل أن تكون بعض القطع، كالغلاف الخارجي، قطعة واحدة. لكنها كانت أكبر من مساحة الطباعة، فقسّمتُها إلى أجزاء تُجمع معاً.">Some parts, such as the outer casing, would have been better as one piece. They were larger than the print area, so I split them into sections that join.</p></div>
+<div><h3 data-en="A 20 °C cutoff for the classroom" data-ar="حد ⁦20 °C⁩ لقاعة الدراسة">A 20 °C cutoff for the classroom</h3><p data-en="The cutoff is a single variable. Setting it to 20 °C meant we could show the system change state at room temperature. It is a demonstration value, not a storage setting." data-ar="حد التشغيل متغير واحد. وضبطُه على ⁦20 °C⁩ أتاح لنا إظهار تغيّر حالة النظام في حرارة الغرفة. وهو قيمة للعرض وليس إعداداً للتخزين.">The cutoff is a single variable. Setting it to 20 °C meant we could show the system change state at room temperature. It is a demonstration value, not a storage setting.</p></div>
+</div>
+</section>
+<section class="ch" id="firmware"><h2><span class="mono" aria-hidden="true">07</span><span data-en="Firmware and control logic" data-ar="البرنامج الثابت ومنطق التحكم">Firmware and control logic</span></h2>
+<p data-en="The loop reads the sensor about every 100 ms and compares it with one cutoff." data-ar="تقرأ الحلقة المستشعر كل ⁦100 ms⁩ تقريباً وتقارن القراءة بحد واحد.">The loop reads the sensor about every 100 ms and compares it with one cutoff.</p>
+<table class="states"><thead><tr><th scope="col" data-en="Reading" data-ar="القراءة">Reading</th><th scope="col" data-en="Relay" data-ar="المرحّل">Relay</th><th scope="col" data-en="Buzzer" data-ar="الصفارة">Buzzer</th><th scope="col" data-en="Display" data-ar="الشاشة">Display</th></tr></thead><tbody>
+<tr><th scope="row" data-en="Above the cutoff" data-ar="فوق حد التشغيل">Above the cutoff</th><td data-en="On" data-ar="يعمل">On</td><td data-en="Beeping" data-ar="تنبيه">Beeping</td><td class="mono"><bdi>COOLING ON</bdi></td></tr>
+<tr><th scope="row" data-en="At or below it" data-ar="عنده أو تحته">At or below it</th><td data-en="Off" data-ar="متوقف">Off</td><td data-en="Silent" data-ar="صامتة">Silent</td><td class="mono"><bdi>OFF / SAFE</bdi></td></tr>
+</tbody></table>
+<div class="two" style="margin-top:36px"><div><h3 data-en="An alarm that gets more urgent" data-ar="تنبيه يزداد إلحاحاً">An alarm that gets more urgent</h3><p data-en="The further the reading is above the cutoff, the shorter the programmed pause between beeps, from 1.4 seconds down to 0.25." data-ar="كلما ابتعدت القراءة فوق حد التشغيل، قصرت المدة المبرمجة بين النغمات، من 1.4 ثانية إلى 0.25.">The further the reading is above the cutoff, the shorter the programmed pause between beeps, from 1.4 seconds down to 0.25.</p></div>
+<div><h3 data-en="Cooling off at startup" data-ar="التبريد متوقف عند بدء التشغيل">Cooling off at startup</h3><p data-en="The relay pin is driven low during setup, before the first reading, and only changes once a reading is above the cutoff." data-ar="يُضبط طرف المرحّل على المستوى المنخفض أثناء الإعداد قبل أول قراءة، ولا يتغير إلا عندما تتجاوز القراءة حد التشغيل.">The relay pin is driven low during setup, before the first reading, and only changes once a reading is above the cutoff.</p></div></div>
+<pre dir="ltr" tabindex="0" aria-label="Firmware excerpt" data-label-en="Firmware excerpt" data-label-ar="مقتطف من البرنامج الثابت"><code>float overTemp = tempC - tempCutoff;
+
+<span class="c">// hotter = slightly longer ON, much shorter OFF</span>
+currentOnTime  = constrain(70 + (int)(overTemp * 20), 70, 180);
+currentOffTime = constrain(1400 - (int)(overTemp * 180), 250, 1400);</code></pre>
+<a class="link" href="https://github.com/ahmedezeldin/medicine-cooler" target="_blank" rel="noopener"><span data-en="Read the full firmware on GitHub" data-ar="اقرأ البرنامج الثابت كاملاً على GitHub">Read the full firmware on GitHub</span> <span class="arrow" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 10 10 2M3.5 2H10v6.5"/></svg></span></a>
+</section>
+<section class="ch" id="testing"><h2><span class="mono" aria-hidden="true">08</span><span data-en="Testing and results" data-ar="الاختبار والنتائج">Testing and results</span></h2>
+<div class="two"><div><h3 data-en="Control electronics" data-ar="إلكترونيات التحكم">Control electronics</h3><p data-en="We put the sensor in ice water with the cutoff at 20 °C. As the reading fell past it, the system went from cooling on to off, which checked the sensor, display, alarm and relay logic together. We showed this test to professional engineers and got positive feedback." data-ar="وضعنا المستشعر في ماء مثلج وحد التشغيل عند ⁦20 °C⁩. وعندما انخفضت القراءة دونه، انتقل النظام من التبريد إلى الإيقاف، ما تحقّق من المستشعر والشاشة والتنبيه ومنطق المرحّل معاً. وعرضنا هذا الاختبار أمام مهندسين محترفين وتلقّينا ملاحظات إيجابية.">We put the sensor in ice water with the cutoff at 20 °C. As the reading fell past it, the system went from cooling on to off, which checked the sensor, display, alarm and relay logic together. We showed this test to professional engineers and got positive feedback.</p></div>
+<div><h3 data-en="Cooling" data-ar="التبريد">Cooling</h3><p data-en="In a separate run without ice water, I lowered the cutoff so the Peltier stage would run nonstop and we could see how cold it could get. It reached about 15 °C, which is short of the storage range." data-ar="في تجربة أخرى دون ماء مثلج، خفّضتُ حد التشغيل لتعمل مرحلة بلتييه دون توقف ونرى أدنى حرارة يمكن بلوغها. وصلت إلى نحو ⁦15 °C⁩، وهي أعلى من نطاق التخزين.">In a separate run without ice water, I lowered the cutoff so the Peltier stage would run nonstop and we could see how cold it could get. It reached about 15 °C, which is short of the storage range.</p></div></div>
+<figure><div class="scale" dir="ltr" role="img" aria-label="Temperature scale from 0 to 25 °C. Design target: 2 to 8 °C. Demo cutoff: 20 °C. Lowest temperature reached: about 15 °C."
+              data-label-en="Temperature scale from 0 to 25 °C. Design target: 2 to 8 °C. Demo cutoff: 20 °C. Lowest temperature reached: about 15 °C."
+              data-label-ar="مقياس حرارة من 0 إلى ⁦25 °C⁩. هدف التصميم: 2 إلى ⁦8 °C⁩. حد العرض: ⁦20 °C⁩. أدنى حرارة بلغها المبرّد: نحو ⁦15 °C⁩.">
+              <span class="band" style="left:8%;width:24%"></span>
+              <span class="tick" style="left:80%"></span>
+              <span class="dot" style="left:60%"></span>
+              <span class="t-target"><b dir="ltr">2–8 °C</b> <i data-en="Design target" data-ar="هدف التصميم">Design target</i></span>
+              <span class="t-cutoff"><b dir="ltr">20 °C</b> <i data-en="Demo cutoff" data-ar="حد العرض">Demo cutoff</i></span>
+              <span class="t-read"><b dir="ltr">≈ 15 °C</b> <i data-en="Coldest observed" data-ar="أدنى حرارة لوحظت">Coldest observed</i></span>
+              <span class="ends"><i>0 °C</i><i>25 °C</i></span>
+            </div>
+          <figcaption data-en="Three different numbers: what we designed for, what we set for the demo, and the coldest we saw." data-ar="ثلاثة أرقام مختلفة: ما صمّمنا له، وما ضبطناه للعرض، وأدنى حرارة رأيناها.">Three different numbers: what we designed for, what we set for the demo, and the coldest we saw.</figcaption></figure>
+</section>
+<section class="ch" id="limits"><h2><span class="mono" aria-hidden="true">09</span><span data-en="Limitations and next steps" data-ar="القيود والخطوات التالية">Limitations and next steps</span></h2>
+<div class="two"><div><h3 data-en="Limitations" data-ar="القيود">Limitations</h3><ul class="ruled">
+<li data-en="It should not be used to store real medication." data-ar="لا ينبغي استخدامه لحفظ أدوية فعلية.">It should not be used to store real medication.</li>
+<li data-en="We suspect insulation held the cooling back, but we did not isolate the cause." data-ar="نشتبه في أن العزل حدّ من التبريد، لكننا لم نعزل السبب.">We suspect insulation held the cooling back, but we did not isolate the cause.</li>
+<li data-en="The cooling result is one approximate reading. We did not log cooling speed or how long the box holds its temperature." data-ar="نتيجة التبريد قراءة تقريبية واحدة. ولم نسجّل سرعة التبريد أو مدة احتفاظ الصندوق بحرارته.">The cooling result is one approximate reading. We did not log cooling speed or how long the box holds its temperature.</li>
+<li data-en="The firmware has no alarm for getting too cold, uses one temperature for both on and off, and does not detect a disconnected sensor." data-ar="لا يتضمن البرنامج الثابت تنبيهاً للبرودة الزائدة، ويستخدم حرارة واحدة للتشغيل والإيقاف، ولا يكتشف انفصال المستشعر.">The firmware has no alarm for getting too cold, uses one temperature for both on and off, and does not detect a disconnected sensor.</li>
+</ul></div><div><h3 data-en="What I would do next" data-ar="ما سأفعله لاحقاً">What I would do next</h3><ul class="ruled">
+<li data-en="Improve the insulation, then log the temperature inside the closed box to see whether that was the problem." data-ar="تحسين العزل، ثم تسجيل الحرارة داخل الصندوق المغلق لمعرفة ما إذا كان هو المشكلة.">Improve the insulation, then log the temperature inside the closed box to see whether that was the problem.</li>
+<li data-en="Set limits for the real range, with separate on and off points and a sensor fault check." data-ar="ضبط حدود للنطاق الفعلي، مع نقطتين منفصلتين للتشغيل والإيقاف وفحص لأعطال المستشعر.">Set limits for the real range, with separate on and off points and a sensor fault check.</li>
+<li data-en="If insulation is not enough, look at alternatives to the Peltier and fan, which took up a lot of space." data-ar="إذا لم يكفِ العزل، البحث عن بدائل لوحدة بلتييه والمروحة، إذ شغلتا مساحة كبيرة.">If insulation is not enough, look at alternatives to the Peltier and fan, which took up a lot of space.</li>
+<li data-en="Move the electronics into a thicker enclosure wall so the cooler becomes one unit." data-ar="نقل الإلكترونيات إلى جدار أكثر سماكة ليصبح المبرّد وحدة واحدة.">Move the electronics into a thicker enclosure wall so the cooler becomes one unit.</li>
+</ul></div></div>
+</section>
+</div></div></main>
+<section id="contact" class="contact slab">
+  <div class="wrap">
+    <h2 data-en="Looking for an electrical engineering intern?" data-ar="تبحثون عن متدرب في الهندسة الكهربائية؟">Looking for an electrical engineering intern?</h2>
+    <div class="contact-grid">
+      <div>
+        <p data-en="I’m available for four months in Summer 2027, in Calgary. Email is the fastest way to reach me." data-ar="أنا متاح لمدة أربعة أشهر في صيف 2027 في كالغاري. البريد الإلكتروني أسرع طريقة للتواصل معي.">I’m available for four months in Summer 2027, in Calgary. Email is the fastest way to reach me.</p>
+        <div class="mail-row"><a class="mail" dir="ltr" href="mailto:ahmedasaad19730@gmail.com">ahmedasaad19730@gmail.com</a>
+        <button type="button" class="copy" id="copy-email" data-copy="ahmedasaad19730@gmail.com" hidden data-en="Copy email" data-ar="نسخ البريد">Copy email</button></div>
+        <p id="copy-status" role="status"></p>
+      </div>
+      <ul class="contact-list">
+        <li><a href="https://www.linkedin.com/in/ahmed-ezeldin-1aa757217/" target="_blank" rel="noopener"><span>LinkedIn</span> <span class="arrow" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 10 10 2M3.5 2H10v6.5"/></svg></span></a></li>
+        <li><a href="https://github.com/ahmedezeldin" target="_blank" rel="noopener"><span>GitHub</span> <span class="arrow" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 10 10 2M3.5 2H10v6.5"/></svg></span></a></li>
+        <li><a href="/Ahmed_Ezeldin_Resume.pdf" download="Ahmed_Ezeldin_Resume.pdf"><span data-en="Download résumé" data-ar="تحميل السيرة الذاتية">Download résumé</span> <span class="arrow down" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1v9.5M2 6.8l4 4 4-4"/></svg></span></a></li>
+        <li><a href="tel:+18254494924"><span data-en="Phone" data-ar="الهاتف">Phone</span> <bdi>(825) 449-4924</bdi></a></li>
+      </ul>
+    </div>
+    <footer class="foot"><span data-en="© 2026 Ahmed Ezeldin" data-ar="© 2026 أحمد عزالدين">© 2026 Ahmed Ezeldin</span> <a href="/" data-en="Back to portfolio" data-ar="العودة إلى الموقع">Back to portfolio</a></footer>
+  </div>
+</section>
+<dialog id="lightbox" aria-label="Project photo" data-label-en="Project photo" data-label-ar="صورة المشروع"><img src="data:," alt="" /><button type="button" data-en="Close" data-ar="إغلاق">Close</button></dialog>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="/js/site.js?v=8"></script>
+<script type="module" src="/js/cooler-explorer.js?v=7"></script>
+<!-- Cloudflare Web Analytics -->
+<script type="module">
+if (['ahmedezeldin.com', 'www.ahmedezeldin.com'].includes(location.hostname)) {
+  const beacon = document.createElement('script');
+  beacon.type = 'module';
+  beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  beacon.dataset.cfBeacon = '{"token":"a64079b9f8e04314a41dfc223f9b2ab8"}';
+  document.body.appendChild(beacon);
+}
+</script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>
