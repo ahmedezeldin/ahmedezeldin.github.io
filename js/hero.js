@@ -1,15 +1,12 @@
 // Homepage hero: a still render of the cooler that becomes a live 3D model once the page has settled.
 // The view buttons always work; without WebGL they switch between still renders.
-import { createViewer, hasWebGL } from './cooler-viewer.js?v=7';
+import { createViewer, hasWebGL } from './cooler-viewer.js?v=8';
 
 const stage = document.getElementById('hero-stage');
 const hint = document.getElementById('hero-hint');
 const buttons = [...document.querySelectorAll('#hero-views button')];
 const views = { assembled: 0, exploded: 5 };
-const LABEL = {
-  en: 'Medicine Cooler model. Drag, or use the left and right arrow keys, to turn it.',
-  ar: 'نموذج مبرّد الأدوية. اسحب أو استخدم السهمين الأيمن والأيسر لتدويره.',
-};
+const LABEL = 'Medicine Cooler model. Drag, or use the left and right arrow keys, to turn it.';
 let viewer = null, loading = null, view = 'assembled';
 
 // The other two pictures are only fetched when they are about to be seen.
@@ -39,8 +36,7 @@ function goLive() {
   requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.remove('is-swapping')));
   stage.tabIndex = 0;
   stage.setAttribute('role', 'group');
-  stage.dataset.labelEn = LABEL.en; stage.dataset.labelAr = LABEL.ar;
-  stage.setAttribute('aria-label', LABEL[document.documentElement.lang] || LABEL.en);
+  stage.setAttribute('aria-label', LABEL);
   hint.hidden = false;
   let seen = false;
   try { seen = !!sessionStorage.getItem('cooler-intro'); sessionStorage.setItem('cooler-intro', '1'); } catch { /* Optional. */ }

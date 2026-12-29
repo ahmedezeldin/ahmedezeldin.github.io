@@ -2,7 +2,6 @@
 // The model is built from primitives; three.js is only fetched when createViewer() is called.
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const isArabic = () => document.documentElement.lang === 'ar';
 
 let webgl;
 export function hasWebGL() {
@@ -285,46 +284,37 @@ export async function createViewer({ canvas, labelLayer = null, hud = null, foll
 
   // Labels anchored to parts.
   const LABELS = [
-    { part: 'lid', step: 1, en: 'Insulated lid', ar: 'غطاء معزول', dy: 1.6 },
-    { part: 'shellL', step: 1, en: 'Printed outer shell', ar: 'الغلاف الخارجي المطبوع', dx: 17, dy: 1, dz: 6 },
-    { part: 'insulation', step: 1, en: 'Insulation layer', ar: 'طبقة العزل', dx: -14, dy: 9, dz: 2 },
-    { part: 'liner', step: 1, en: 'Inner liner', ar: 'البطانة الداخلية', dx: -14, dy: 6, dz: 2 },
-    { part: 'peltier', step: 2, en: 'Peltier module', ar: 'وحدة بلتييه', dy: -2.6 },
-    { part: 'sink', step: 2, en: 'Heat sink', ar: 'مشتت الحرارة', dx: 1.4, dy: 6.6 },
-    { part: 'fan', step: 2, en: 'Fan', ar: 'المروحة', dy: 4.8 },
-    { part: 'cover', step: 3, en: 'Control unit + OLED', ar: 'وحدة التحكم + شاشة OLED', dy: 2.6 },
-    { part: 'esp', step: 3, en: 'ESP32', ar: 'ESP32', dy: 1.0 },
-    { part: 'relay', step: 3, en: 'Relay', ar: 'المرحّل', dy: 2.2 },
-    { part: 'buzzer', step: 3, en: 'Buzzer', ar: 'الصفارة', dy: -0.9, dx: -0.6 },
-    { part: 'tray', step: 3, en: 'Electronics bay', ar: 'حجيرة الإلكترونيات', dx: -2.6, dy: -0.6 },
+    { part: 'lid', step: 1, text: 'Insulated lid', dy: 1.6 },
+    { part: 'shellL', step: 1, text: 'Printed outer shell', dx: 17, dy: 1, dz: 6 },
+    { part: 'insulation', step: 1, text: 'Insulation layer', dx: -14, dy: 9, dz: 2 },
+    { part: 'liner', step: 1, text: 'Inner liner', dx: -14, dy: 6, dz: 2 },
+    { part: 'peltier', step: 2, text: 'Peltier module', dy: -2.6 },
+    { part: 'sink', step: 2, text: 'Heat sink', dx: 1.4, dy: 6.6 },
+    { part: 'fan', step: 2, text: 'Fan', dy: 4.8 },
+    { part: 'cover', step: 3, text: 'Control unit + OLED', dy: 2.6 },
+    { part: 'esp', step: 3, text: 'ESP32', dy: 1.0 },
+    { part: 'relay', step: 3, text: 'Relay', dy: 2.2 },
+    { part: 'buzzer', step: 3, text: 'Buzzer', dy: -0.9, dx: -0.6 },
+    { part: 'tray', step: 3, text: 'Electronics bay', dx: -2.6, dy: -0.6 },
   ];
   const labelEls = (labelLayer ? LABELS : []).map(l => {
     const el = document.createElement('div');
     el.className = 'x-label';
+    el.textContent = l.text;
     labelLayer.appendChild(el);
     return el;
   });
-  function setLabelText() {
-    const ar = document.documentElement.lang === 'ar';
-    labelEls.forEach((el, i) => { const l = LABELS[i]; el.textContent = ar ? l.ar : l.en; });
-  }
-  setLabelText();
-  new MutationObserver(() => { setLabelText(); dirty = true; if (!running) draw(); })
-    .observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
   // Readable mirror of the OLED for the control-logic step.
   let lastHud = '';
   function updateHud(temp, on) {
     if (!hud) return;
-    const t = isArabic()
-      ? { temp: 'القراءة (محاكاة)', cutoff: 'حد التشغيل', relay: 'خرج المرحّل', buzzer: 'الصفارة', on: 'يعمل', off: 'متوقف' }
-      : { temp: 'Reading (simulated)', cutoff: 'Cutoff', relay: 'Relay output', buzzer: 'Buzzer', on: 'On', off: 'Off' };
-    const state = `<b class="${on ? 'on' : ''}">${on ? t.on : t.off}</b>`;
+    const state = `<b class="${on ? 'on' : ''}">${on ? 'On' : 'Off'}</b>`;
     const html =
-      `<div><span>${t.temp}</span><b dir="ltr">${temp.toFixed(1)} °C</b></div>` +
-      `<div><span>${t.cutoff}</span><b dir="ltr">${CUTOFF.toFixed(1)} °C</b></div>` +
-      `<div><span>${t.relay}</span>${state}</div>` +
-      `<div><span>${t.buzzer}</span>${state}</div>`;
+      `<div><span>Reading (simulated)</span><b>${temp.toFixed(1)} °C</b></div>` +
+      `<div><span>Cutoff</span><b>${CUTOFF.toFixed(1)} °C</b></div>` +
+      `<div><span>Relay output</span>${state}</div>` +
+      `<div><span>Buzzer</span>${state}</div>`;
     if (html !== lastHud) { hud.innerHTML = html; lastHud = html; }
   }
 

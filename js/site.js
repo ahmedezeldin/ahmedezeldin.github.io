@@ -1,32 +1,6 @@
-// Shared by every page: language switch, menu, current-section marker, photo viewer, copy email.
+// Shared by every page: menu, current-section marker, photo viewer, copy email.
 const root = document.documentElement;
 root.classList.add('js');
-
-// ---------- Language ----------
-const langToggle = document.getElementById('lang-toggle');
-const titles = { en: document.title, ar: root.dataset.titleAr || document.title };
-let lang = 'en';
-const pick = (en, ar) => (lang === 'ar' ? ar : en);
-
-function applyLang(next) {
-  lang = next === 'ar' ? 'ar' : 'en';
-  root.lang = lang;
-  root.dir = pick('ltr', 'rtl');
-  document.querySelectorAll('[data-en][data-ar]').forEach(el => { el.textContent = el.dataset[lang]; });
-  document.querySelectorAll('[data-alt-en][data-alt-ar]').forEach(el => { el.alt = pick(el.dataset.altEn, el.dataset.altAr); });
-  document.querySelectorAll('[data-label-en][data-label-ar]').forEach(el => { el.setAttribute('aria-label', pick(el.dataset.labelEn, el.dataset.labelAr)); });
-  document.title = titles[lang];
-  // The button names the language it switches to, in that language.
-  langToggle.textContent = pick('العربية', 'English');
-  langToggle.lang = pick('ar', 'en');
-  langToggle.setAttribute('aria-label', pick('العربية, switch to Arabic', 'English, switch to English'));
-}
-// Storage can be unavailable in private or restricted browser contexts.
-try { applyLang(localStorage.getItem('portfolio-language')); } catch { applyLang('en'); }
-langToggle.addEventListener('click', () => {
-  applyLang(lang === 'en' ? 'ar' : 'en');
-  try { localStorage.setItem('portfolio-language', lang); } catch { /* Preference is optional. */ }
-});
 
 // ---------- Menu on small screens ----------
 const menuBtn = document.getElementById('menu-toggle');
@@ -83,7 +57,7 @@ if (copyBtn && navigator.clipboard) {
   copyBtn.addEventListener('click', async () => {
     let ok = true;
     try { await navigator.clipboard.writeText(copyBtn.dataset.copy); } catch { ok = false; }
-    status.textContent = ok ? pick('Email copied', 'تم نسخ البريد') : pick('Copying failed. Select the address instead.', 'تعذّر النسخ. حدّد العنوان يدوياً.');
+    status.textContent = ok ? 'Email copied' : 'Copying failed. Select the address instead.';
     clearTimeout(timer);
     timer = setTimeout(() => { status.textContent = ''; }, 4000);
   });
